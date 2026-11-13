@@ -2211,121 +2211,6 @@ a {
 }
 
 
-/* =====================
-   PWA INSTALL POPUP
-   ===================== */
-
-.pwa-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  z-index: 9998;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 20px;
-  animation: fadeIn 0.3s ease;
-}
-
-.pwa-popup {
-  background: rgba(0, 0, 0, 0.863);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 20px;
-  padding: 28px 24px 24px;
-  margin: auto;
-  width: 100%;
-  max-width: 400px;
-  position: relative;
-  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.pwa-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 8px;
-  color: rgba(255, 255, 255, 0.5);
-  width: 28px;
-  height: 28px;
-  cursor: pointer;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s;
-}
-
-.pwa-close:hover {
-  border-color: var(--brand);
-  color: var(--brand);
-}
-
-.pwa-icon {
-  margin: 0 auto 16px auto;
-}
-
-.pwa-icon img {
-  border-radius: 100%;
-  box-shadow: 0 8px 24px rgba(78, 192, 8, 0.672);
-  margin: 0 auto;
-}
-
-.pwa-title {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 100;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-  text-align: center;
-}
-
-.pwa-desc {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.pwa-btns {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pwa-btn-install {
-  background: var(--brand);
-  color: #000;
-  border: none;
-  padding: 13px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 700;
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition: opacity 0.15s;
-  width: 100%;
-}
-
-.pwa-btn-install:hover {
-  opacity: 0.85;
-}
-
-.pwa-btn-skip {
-  background: none;
-  color: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  padding: 11px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition: all 0.15s;
-  width: 100%;
-}
-
 .ai-modal-backdrop {
   position: fixed;
   top: 0;
@@ -2406,11 +2291,6 @@ a {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-}
-
-.pwa-btn-skip:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  color: var(--text-primary);
 }
 
 
@@ -3257,11 +3137,6 @@ a {
   width: 16px;
   color: var(--brand);
   flex-shrink: 0;
-}
-
-.pwa-btns i {
-  padding-right: 10px;
-
 }
 
 /* =====================

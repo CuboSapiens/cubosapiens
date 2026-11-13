@@ -29,8 +29,30 @@ Describe the changes you made in detail.
 - [ ] **New Tool / Game Addition** (e.g. standalone app inside `/Applications`)
 - [ ] **Bug Fix** (non-breaking change which fixes an issue)
 - [ ] **Feature Addition / Enhancement** (non-breaking change which adds or improves functionality)
+- [ ] **Performance Improvement** (optimization with no functional changes)
 - [ ] **Refactoring** (code structure improvements, cleanup, or optimizations)
 - [ ] **Documentation Update** (updates to Markdown files, blogs, or guides)
+
+---
+
+## 🧪 Testing Instructions
+<!--
+Describe step-by-step how a reviewer can test your changes locally.
+Example:
+1. Run `npm install && npm run dev`
+2. Navigate to /tools/my-new-tool
+3. Verify that X happens when Y is clicked
+-->
+
+---
+
+## ✅ Testing Results
+<!--
+Describe the results of your local testing:
+- Did npm run build complete without errors?
+- Did you test on mobile / tablet / desktop?
+- Were there any console errors?
+-->
 
 ---
 
@@ -45,6 +67,7 @@ Describe the changes you made in detail.
   - [ ] Layout is clean, accessible, and supports dark/light mode where applicable.
 - [ ] **Package Lockfile**: I have avoided unnecessary modifications to `package-lock.json` (or I have provided an explanation below if changes were necessary).
 - [ ] **Single Focus**: This PR contains changes focused on a **single issue/feature** only (no unrelated changes).
+- [ ] **No Secrets**: I have confirmed that no secrets, API keys, or credentials are committed in this PR.
 
 ---
 
@@ -59,5 +82,4 @@ Describe the changes you made in detail.
 Please attach screenshots, GIFs, or a short screen recording of your tool/game in action.
 PRs that modify UI/UX without attaching proof may be closed.
 -->
-
 

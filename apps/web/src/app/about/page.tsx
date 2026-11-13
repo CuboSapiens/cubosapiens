@@ -119,7 +119,7 @@ export default function AboutPage()
 
         <h2 className="about-heading">The Technology</h2>
         <p className="about-text">
-          CUBOSAPIENS is built with a modern, production-grade stack. The frontend is built with Next.js 15 and TypeScript, deployed on Cloudflare Pages for instant global delivery across 200+ cities. The REST API is built with Hono.js running on Cloudflare Workers at the edge. Tool metadata is stored in PostgreSQL on Supabase with Prisma as the ORM.
+          CUBOSAPIENS is built with a modern, production-grade stack. The frontend is built with Next.js 16 and TypeScript, deployed on Cloudflare Pages for instant global delivery across 200+ cities. The REST API is built with Hono.js running on Cloudflare Workers at the edge. Tool metadata is stored in PostgreSQL on Supabase.
         </p>
         <p className="about-text">
           The entire codebase is open source on GitHub. We use a Turborepo monorepo structure with each tool as an independent deployment, allowing contributors to build and deploy new tools without touching the main platform.

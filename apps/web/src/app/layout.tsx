@@ -6,7 +6,6 @@ import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
 import TrackVisit from "@/components/TrackVisit"
 import { cn } from "@/lib/utils"
-import PWAInstallPrompt from "@/components/PWAInstallPrompt"
 import CookieBanner from "@/components/CookieBanner"
 import { fetchTools, fetchGames } from "@/lib/api"
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
@@ -65,14 +64,9 @@ export const metadata: Metadata = {
     description: "Free browser tools, games and AI for everyone.",
     images:      ["/og-image.png"],
   },
-  manifest: "/manifest.json",
   icons: {
     icon:  "/favicon.ico",
-    apple: "/icons/icon-192.png",
   },
-}
-export const viewport = {
-  themeColor: "#000000",
 }
 export default async function RootLayout({
   children,
@@ -102,7 +96,6 @@ const games = await fetchGames()
 />
         <main>{children}</main>
         <Footer />
-        <PWAInstallPrompt />
         <CookieBanner />
         <BackToTop />
       </body>

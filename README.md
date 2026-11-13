@@ -22,45 +22,22 @@
     <img src="https://img.shields.io/badge/Live_Platform-000000?style=for-the-badge&logo=vercel&logoColor=white">
   </a>
 
-  <a href="https://github.com/rk192324217/cubosapiens_world-tools/stargazers">
-    <img src="https://img.shields.io/github/stars/rk192324217/cubosapiens_world-tools?style=for-the-badge">
+  <a href="https://github.com/CuboSapiens/cubosapiens/stargazers">
+    <img src="https://img.shields.io/github/stars/CuboSapiens/cubosapiens?style=for-the-badge">
   </a>
 
-  <a href="https://github.com/rk192324217/cubosapiens_world-tools/network/members">
-    <img src="https://img.shields.io/github/forks/rk192324217/cubosapiens_world-tools?style=for-the-badge">
+  <a href="https://github.com/CuboSapiens/cubosapiens/network/members">
+    <img src="https://img.shields.io/github/forks/CuboSapiens/cubosapiens?style=for-the-badge">
   </a>
 
-  <a href="https://github.com/rk192324217/cubosapiens_world-tools/issues">
-    <img src="https://img.shields.io/github/issues/rk192324217/cubosapiens_world-tools?style=for-the-badge">
+  <a href="https://github.com/CuboSapiens/cubosapiens/issues">
+    <img src="https://img.shields.io/github/issues/CuboSapiens/cubosapiens?style=for-the-badge">
   </a>
 
-  <a href="https://github.com/rk192324217/cubosapiens_world-tools/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/rk192324217/cubosapiens_world-tools?style=for-the-badge">
+  <a href="https://github.com/CuboSapiens/cubosapiens/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/CuboSapiens/cubosapiens?style=for-the-badge">
   </a>
 </p>
-
----
-
-## Table of Contents
-
-- [GSSoC 2026 Badges](#gssoc-2026-badges)
-- [Connect With CuboSapiens](#connect-with-cubosapiens)
-- [Contributors](#contributors)
-- [What is CuboSapiens?](#what-is-cubosapiens)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Browser Tools & Games Ecosystem](#browser-tools--games-ecosystem)
-- [Supported Project Categories](#supported-project-categories)
-- [Running the Project Locally](#running-the-project-locally)
-- [Running Standalone Applications](#running-standalone-applications)
-- [Contributing](#contributing)
-- [Contribution Guidelines](#contribution-guidelines)
-- [GSSoC 2026 Participation](#gssoc-2026-participation)
-- [Repository Goals](#repository-goals)
-- [Future Roadmap](#future-roadmap)
-- [Support the Project](#support-the-project)
-- [Maintainer](#maintainer)
-- [License](#license)
 
 ---
 
@@ -76,7 +53,6 @@
 ---
 
 ## Connect With CuboSapiens
-
 
 <p align="center">
   <a href="https://github.com/CuboSapiens/cubosapiens/" target="_blank" rel="noopener noreferrer">
@@ -100,20 +76,47 @@
   </a>
 </p>
 
-
 ---
 
 ## Contributors
 
 <p align="center">
-  <a href="https://github.com/rk192324217/cubosapiens_world-tools/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=rk192324217/cubosapiens_world-tools">
+  <a href="https://github.com/CuboSapiens/cubosapiens/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=CuboSapiens/cubosapiens">
   </a>
 </p>
 
 ---
 
-# What is CuboSapiens?
+## Table of Contents
+
+- [GSSoC 2026 Badges](#gssoc-2026-badges)
+- [Connect With CuboSapiens](#connect-with-cubosapiens)
+- [Contributors](#contributors)
+- [What is CuboSapiens?](#what-is-cubosapiens)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Preview & Screenshots](#preview--screenshots)
+- [Live Demo](#live-demo)
+- [Browser Tools & Games Ecosystem](#browser-tools--games-ecosystem)
+- [Supported Project Categories](#supported-project-categories)
+- [Environment Configuration](#environment-configuration)
+- [Project Structure](#project-structure)
+- [Getting Started / Running the Project Locally](#getting-started--running-the-project-locally)
+- [Running Standalone Applications](#running-standalone-applications)
+- [Contributing](#contributing)
+- [Contribution Guidelines](#contribution-guidelines)
+- [GSSoC 2026 Participation](#gssoc-2026-participation)
+- [Repository Goals](#repository-goals)
+- [Roadmap](#roadmap)
+- [Support the Project](#support-the-project)
+- [Maintainer](#maintainer)
+- [Repository Badges](#repository-badges)
+- [License](#license)
+
+---
+
+## What is CuboSapiens?
 
 CuboSapiens is a growing open source ecosystem of:
 
@@ -135,59 +138,74 @@ The platform focuses on:
 
 ---
 
-# Features
+## Features
 
 - Completely browser based
 - No signup required
 - Open source ecosystem
 - Modular architecture
 - Responsive UI
-- Fast edge deployment
+- Fast edge deployment via Cloudflare Workers
 - Community driven development
 - Mobile friendly
 - Scalable infrastructure
+- TypeScript throughout
 
 ---
 
-# Tech Stack
+## Tech Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=nextjs,ts,tailwind,postgres,prisma,cloudflare">
+  <img src="https://skillicons.dev/icons?i=nextjs,ts,tailwind,postgres,cloudflare,supabase">
 </p>
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 15 |
+| Frontend | Next.js 16 |
 | Styling | Tailwind CSS v4 |
 | Backend | Hono.js |
 | Runtime | Cloudflare Workers |
-| Database | PostgreSQL |
-| ORM | Prisma |
+| Database | Supabase (PostgreSQL) |
 | Monorepo | Turborepo |
 | Language | TypeScript |
 
 ---
 
-# Browser Tools & Games Ecosystem
+## Preview & Screenshots
+
+> Screenshots and demo GIFs will be added here as the platform evolves.
+
+<!-- Add screenshots here -->
+
+---
+
+## Live Demo
+
+🌐 **[https://cubosapiens.world](https://cubosapiens.world)**
+
+---
+
+## Browser Tools & Games Ecosystem
 
 ```text
 Applications/
  ├── Tools/
  ├── Games/
 ```
+
 Example:
 
-Applications/Games/cubosapiens-games-snake  
-Applications/Games/cubosapiens_HP_quiz  
+Applications/Games/cubosapiens-games-snake
+Applications/Games/cubosapiens_HP_quiz
 
-Applications/Tools/cubosapiens_qr_generator  
+Applications/Tools/cubosapiens_qr_generator
 Applications/Tools/cubosapiens_markdown_editor
 
 ---
 
-# Supported Project Categories
+## Supported Project Categories
 
-## Tools
+### Tools
 
 - Calculators
 - Editors
@@ -197,7 +215,7 @@ Applications/Tools/cubosapiens_markdown_editor
 - Developer tools
 - Browser utilities
 
-## Games
+### Games
 
 - HTML5 games
 - Arcade games
@@ -208,115 +226,179 @@ Applications/Tools/cubosapiens_markdown_editor
 
 ---
 
-# Running the Project Locally
+## Environment Configuration
 
-## Clone Repository
+The API (`apps/api`) uses Cloudflare Workers environment bindings configured in `wrangler.jsonc`. The following variables are required:
+
+| Variable | Description |
+|---|---|
+| `SUPABASE_URL` | Your Supabase project URL |
+| `SUPABASE_KEY` | Your Supabase anon/service key |
+| `VISIT_COUNT` | Cloudflare KV namespace for visit tracking |
+| `DOWNLOAD_COUNT` | Cloudflare KV namespace for download tracking |
+| `RATE_LIMIT_MAX` | Maximum requests allowed per rate limit window |
+| `RATE_LIMIT_WINDOW_MS` | Rate limit window in milliseconds |
+| `WRITE_LIMIT_MAX` | Maximum write operations per window |
+
+For local development, add your local secrets in `apps/api/.dev.vars` (ignored by Git). **Never commit secrets to the repository.**
+
+The frontend (`apps/web`) uses:
+
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Public URL of the deployed Cloudflare Workers API |
+
+---
+
+## Project Structure
+
+```text
+cubosapiens/
+├── apps/
+│   ├── web/                  # Next.js 16 frontend
+│   │   ├── src/
+│   │   │   ├── app/          # App Router pages & layouts
+│   │   │   ├── components/   # Reusable React components
+│   │   │   └── lib/          # Utility functions
+│   │   ├── content/
+│   │   │   └── blogs/        # Markdown blog posts
+│   │   └── public/           # Static assets
+│   └── api/                  # Hono.js API (Cloudflare Workers)
+│       ├── src/
+│       │   └── index.ts      # Main API entry point
+│       └── wrangler.jsonc    # Cloudflare Workers config
+├── packages/
+│   └── shared/               # Shared TypeScript types & utilities
+├── Applications/
+│   ├── Tools/                # Standalone browser tools
+│   └── Games/                # Standalone HTML5 games
+├── .github/
+│   ├── ISSUE_TEMPLATE/       # Issue templates
+│   ├── PULL_REQUEST_TEMPLATE/
+│   └── workflows/            # CI/CD workflows
+├── turbo.json                # Turborepo configuration
+└── package.json              # Root workspace
+```
+
+---
+
+## Getting Started / Running the Project Locally
+
+### Prerequisites
+
+- Node.js 20+
+- npm
+
+### Clone the Repository
 
 ```bash
-git clone https://github.com/rk192324217/cubosapiens_world-tools.git
-````
+git clone https://github.com/CuboSapiens/cubosapiens.git
+cd cubosapiens
+```
 
-## Install Dependencies
+### Install Dependencies
 
 ```bash
 npm install
 ```
 
-## Start Development Server
+### Start Development Servers
 
 ```bash
 npm run dev
 ```
 
----
-
-# Running Standalone Applications
-
-Most standalone tools and games can run using Live Server.
-
-## Steps
-
-1. Open project folder
-2. Right click index.html
-3. Click Open with Live Server
+This starts both `apps/web` (Next.js) and `apps/api` (Cloudflare Workers local dev) via Turborepo.
 
 ---
 
-# Contributing
+## Running Standalone Applications
+
+Most standalone tools and games in the `Applications/` directory can run using Live Server.
+
+### Steps
+
+1. Open the project folder in VS Code
+2. Right-click `index.html`
+3. Click **Open with Live Server**
+
+---
+
+## Contributing
 
 We welcome:
 
-* Developers
-* Designers
-* Students
-* Open source contributors
-* Frontend engineers
-* Backend engineers
-* Game developers
+- Developers
+- Designers
+- Students
+- Open source contributors
+- Frontend engineers
+- Backend engineers
+- Game developers
 
 ---
 
-# Contribution Guidelines
+## Contribution Guidelines
 
 Before contributing please read:
 
-* CONTRIBUTING.md
-* CONTRIBUTING_TOOLS.md
-* CODE_OF_CONDUCT.md
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [CONTRIBUTING_TOOLS.md](CONTRIBUTING_TOOLS.md)
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 ---
 
-# GSSoC 2026 Participation
+## GSSoC 2026 Participation
 
 CuboSapiens is officially participating in GirlScript Summer of Code 2026.
 
 Look for:
 
-* gssoc
-* good first issue
+- `gssoc`
+- `good first issue`
 
 inside the Issues section.
 
 ---
 
-# Repository Goals
+## Repository Goals
 
 The vision of CuboSapiens is to become:
 
-* A browser first software ecosystem
-* A contributor friendly learning platform
-* A hub for lightweight web applications
-* A scalable open source community
-* A modern ecosystem for tools and games
+- A browser first software ecosystem
+- A contributor friendly learning platform
+- A hub for lightweight web applications
+- A scalable open source community
+- A modern ecosystem for tools and games
 
 ---
 
-# Future Roadmap
+## Roadmap
 
-* AI utilities
-* Multiplayer browser games
-* PWA support
-* Offline support
-* Analytics dashboard
-* Contributor showcase system
-* Community blogs
-* Global search
+- AI utilities expansion
+- Multiplayer browser games
+- Analytics dashboard
+- Contributor showcase system
+- Community blogs
+- Global search
+- More developer tools
+- Internationalization (i18n) support
 
 ---
 
-# Support the Project
+## Support the Project
 
 <p align="center">
-  <a href="https://github.com/rk192324217/cubosapiens_world-tools">
+  <a href="https://github.com/CuboSapiens/cubosapiens">
     <img src="https://img.shields.io/badge/Star_This_Repository-black?style=for-the-badge&logo=github">
   </a>
 </p>
 
 ---
 
-# Maintainer
+## Maintainer
 
-## RK
+### RK
 
 <p align="left">
   <a href="https://github.com/rk192324217">
@@ -334,7 +416,7 @@ The vision of CuboSapiens is to become:
 
 ---
 
-# Repository Badges
+## Repository Badges
 
 <p align="center">
   <img src="https://img.shields.io/badge/Built_With-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
@@ -350,11 +432,11 @@ The vision of CuboSapiens is to become:
 
 ---
 
-# License
+## License
 
 MIT License
 
-See `LICENSE`
+See [`LICENSE`](LICENSE)
 
 ---
 

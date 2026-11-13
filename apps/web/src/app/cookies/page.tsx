@@ -37,7 +37,6 @@ export default function CookiesPage()
           <li><strong>theme</strong> (localStorage) — stores your dark or light mode preference so the correct theme loads on your next visit</li>
           <li><strong>cookie_consent</strong> (localStorage) — remembers that you have acknowledged our cookie banner so it does not appear on every visit</li>
           <li><strong>visited</strong> (sessionStorage) — a temporary flag that prevents your visit from being counted multiple times in a single browser session. Automatically cleared when you close the tab.</li>
-          <li><strong>pwa_dismissed</strong> (localStorage) — remembers if you dismissed the PWA install prompt so it does not appear repeatedly</li>
         </ul>
 
         <h2>4. Advertising Cookies</h2>
