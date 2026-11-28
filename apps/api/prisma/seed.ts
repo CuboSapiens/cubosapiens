@@ -247,6 +247,17 @@ async function main()
     skipDuplicates: true,
     data: [
       {
+            name: "Rupee Recount by ModuMath",
+            slug: "rupee-recount",
+            description: "A daily Hindi and English puzzle. Use the note count, rupee total and one clue to find the numbers of ₹10, ₹20 and ₹50 notes.",
+            genre: "puzzle",
+            icon: "₹",
+            url: "https://lmo0317.github.io/modumath-probability-lab/rupee-recount/?lang=en&utm_source=cubosapiens&utm_medium=game&utm_campaign=india_math",
+            isLive: true,
+            isFeatured: false,
+            order: 0
+      },
+      {
             name: "Neon Arena Shooter",
             slug: "arena-shooter",
             description: "Survive endless waves of neon enemies in this retro arcade shooter.",
