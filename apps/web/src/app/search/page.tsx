@@ -1,4 +1,5 @@
 import { fetchTools, fetchGames } from "@/lib/api"
+import { getAllBlogs } from "@/lib/blogLoader"
 import SearchResults from "@/components/ui/SearchResults"
 
 interface Props {
@@ -14,6 +15,7 @@ export default async function SearchPage({ searchParams }: Props) {
     fetchTools(),
     fetchGames(),
   ])
+  const blogs = getAllBlogs()
 
   return (
     <div className="page-container">
@@ -27,6 +29,7 @@ export default async function SearchPage({ searchParams }: Props) {
       <SearchResults
         tools={tools}
         games={games}
+        blogs={blogs}
         initialQuery={q}
       />
     </div>

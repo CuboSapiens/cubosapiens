@@ -2,31 +2,35 @@
 
 import { useState }  from "react"
 import ToolCard      from "@/components/ui/ToolCard"
-import GameCard      from "@/components/ui/GameCard" 
-import type { Tool, Games } from "@/types"
+import GameCard      from "@/components/ui/GameCard"
+import BlogCard      from "@/components/blog/BlogCard"
+import type { Tool, Games, BlogPostMeta } from "@/types"
 
 const categories = [
   { key: "all",       label: "All"       },
-  { key: "image",     label: "🖼 Image"  },
-  { key: "pdf",       label: "📄 PDF"    },
-  { key: "generator", label: "⚡ Generator" },
-  { key: "text",      label: "✏️ Text"   },
-  { key: "converter", label: "🔄 Converter" },
-  { key: "game",      label: "🎮 Games"   }, 
+  { key: "image",     label: "Image"     },
+  { key: "pdf",       label: "PDF"       },
+  { key: "generator", label: "Generator" },
+  { key: "text",      label: "Text"      },
+  { key: "converter", label: "Converter" },
+  { key: "game",      label: "Games"     },
+  { key: "blog",      label: "Blogs"     },
 ]
 
 interface Props {
   tools:        Tool[]
-  games:        Games[] 
+  games:        Games[]
+  blogs?:       BlogPostMeta[]
   initialQuery: string
 }
 
 // Our unified type for the search array
-type SearchItem = 
+type SearchItem =
   | (Tool & { itemType: "tool"; unifiedCategory: string })
   | (Games & { itemType: "game"; unifiedCategory: string })
+  | (BlogPostMeta & { itemType: "blog"; unifiedCategory: string })
 
-export default function SearchResults({ tools, games, initialQuery }: Props)
+export default function SearchResults({ tools, games, blogs = [], initialQuery }: Props)
 {
   const [query,  setQuery]  = useState(initialQuery)
   const [active, setActive] = useState("all")
@@ -34,21 +38,35 @@ export default function SearchResults({ tools, games, initialQuery }: Props)
   const allItems: SearchItem[] = [
     ...tools.map((t): SearchItem => ({ ...t, itemType: "tool", unifiedCategory: t.category })),
     ...games.map((g): SearchItem => ({
-  ...g,
-  itemType: "game",
-  unifiedCategory: "game"
-}))
+      ...g,
+      itemType: "game",
+      unifiedCategory: "game",
+    })),
+    ...blogs.map((b): SearchItem => ({
+      ...b,
+      itemType: "blog",
+      unifiedCategory: "blog",
+    })),
   ]
 
   const results = allItems.filter(item => {
-    const matchCat    = active === "all" || item.unifiedCategory === active
-    const q           = query.toLowerCase()
-    
+    const matchCat = active === "all" || item.unifiedCategory === active
+    const q        = query.toLowerCase()
+
+    if (item.itemType === "blog") {
+      const matchSearch = !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.tags.some(t => t.toLowerCase().includes(q)) ||
+        item.keywords.some(k => k.toLowerCase().includes(q))
+      return matchCat && matchSearch
+    }
+
     const matchSearch = !q ||
       item.name.toLowerCase().includes(q) ||
       item.description.toLowerCase().includes(q) ||
       item.unifiedCategory.toLowerCase().includes(q)
-      
+
     return matchCat && matchSearch
   })
   return (
@@ -56,7 +74,7 @@ export default function SearchResults({ tools, games, initialQuery }: Props)
       <div className="tools-search-wrap">
         <input
           className="tools-search"
-          placeholder="Search tools and games..."
+          placeholder="Search tools, games, and blogs..."
           value={query}
           onChange={e => setQuery(e.target.value)}
           autoFocus
@@ -82,26 +100,33 @@ export default function SearchResults({ tools, games, initialQuery }: Props)
       {results.length > 0 ? (
         <div className="tool-grid">
           {results.map((item, i) => {
-  
+            if (item.itemType === "tool") {
+              return (
+                <ToolCard
+                  key={`tool-${item.id}`}
+                  tool={item as Tool}
+                  index={i}
+                />
+              )
+            }
 
-  if (item.itemType === "tool") {
-    return (
-      <ToolCard
-        key={`tool-${item.id}`}
-        tool={item as Tool}
-        index={i}
-      />
-    )
-  }
+            if (item.itemType === "game") {
+              return (
+                <GameCard
+                  key={`game-${item.id}`}
+                  game={item as Games}
+                  index={i}
+                />
+              )
+            }
 
-  return (
-    <GameCard
-      key={`game-${item.id}`}
-      game={item as Games}
-      index={i}
-    />
-  )
-})}
+            return (
+              <BlogCard
+                key={`blog-${item.slug}`}
+                blog={item as BlogPostMeta}
+              />
+            )
+          })}
         </div>
       ) : (
         <div className="empty-state">

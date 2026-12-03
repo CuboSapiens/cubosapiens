@@ -88,7 +88,7 @@ cubosapiens/
 │   │   ├── src/app/          # App Router pages & layouts
 │   │   ├── src/components/   # Reusable React components
 │   │   ├── src/lib/          # Utility functions
-│   │   └── content/blogs/    # Markdown blog posts
+│   │   └── content/blogs/    # Static HTML blog posts
 │   └── api/                  # Hono.js API (Cloudflare Workers)
 │       ├── src/index.ts      # Main API entry point
 │       └── wrangler.jsonc    # Cloudflare Workers config
@@ -239,40 +239,44 @@ Verify in the browser:
 
 ## Writing a Blog Post
 
-Blog posts are Markdown files stored in `apps/web/content/blogs/`.
-The filename becomes the URL slug: `my-post.md` -> `cubosapiens.world/blog/my-post`.
+Blog posts are static HTML5 files stored in `apps/web/content/blogs/`.
+The filename becomes the URL slug: `my-post.html` -> `cubosapiens.world/blog/my-post`.
 
 There is no form or account required — you submit a blog post the same way you submit any other change: via a pull request.
 
-### Frontmatter Schema
+### HTML Metadata Schema
 
-Every post must start with a YAML frontmatter block:
+Every post uses standard `<head>` metadata tags and places its body inside `<article>...</article>`:
 
-```yaml
----
-title: "Your Post Title"
-description: "One-sentence summary shown on the listing card and in search results (≤ 160 chars)."
-author: "Your Name"
-authorGithub: "your-github-username"   # optional — links your name to your GitHub profile
-date: "2025-05-21"                     # YYYY-MM-DD
-tags: ["technical"]                    # one or more of: technical | oss | guides | general | others
----
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Post Title</title>
+  <meta name="description" content="One-sentence summary shown on the listing card and in search results (≤ 160 chars)." />
+  <meta name="author" content="Your Name" />
+  <meta name="author:github" content="your-github-username" />
+  <meta name="published_time" content="2026-12-03" />
+  <meta name="category" content="guides" />
+  <meta name="tags" content="guides, tools" />
+  <meta name="keywords" content="cubosapiens, browser tools, guide" />
+  <meta name="featured" content="false" />
+  <meta name="related_tools" content="gps-cam, qr-generator" />
+  <meta name="related_games" content="cubo-snake" />
+</head>
+<body>
+  <article>
+    <p>Introductory paragraph...</p>
+    <h2>Section Heading</h2>
+    <p>Write clean semantic HTML using h2, h3, p, ul/ol, table, blockquote, pre/code, and .blog-callout blocks.</p>
+  </article>
+</body>
+</html>
 ```
 
-### Supported Content
-
-- Headings (`##`, `###`)
-- Bold, italic, inline code
-- Fenced code blocks with language hint (syntax highlighting is automatic):
-  ````
-  ```typescript
-  const x = 1
-  ```
-  ````
-- GitHub Flavored Markdown tables
-- Blockquotes
-- Images: `![alt text](./path)` — place images in `apps/web/public/blog-images/`
-- Links
+Supported `category` / `tags` values: `platform`, `tools`, `games`, `ai`, `guides`, `technical`, `oss`, `general`.
 
 ### Steps to Contribute a Blog Post
 
@@ -281,21 +285,21 @@ tags: ["technical"]                    # one or more of: technical | oss | guide
    ```bash
    git checkout -b blog/your-post-title
    ```
-3. Create your Markdown file in `apps/web/content/blogs/`:
+3. Create your HTML file in `apps/web/content/blogs/` (lowercase kebab-case filename):
    ```
-   apps/web/content/blogs/your-post-title.md
+   apps/web/content/blogs/your-post-title.html
    ```
 4. Preview locally — your post will appear at `http://localhost:3000/blog/your-post-title`:
    ```bash
    cd apps/web
    npm run dev
    ```
-5. Open a Pull Request against `main` and describe what your post is about.
+5. Open a Pull Request against `dev` and describe what your post is about.
    A maintainer will review and merge it.
 
 ### Example Post
 
-See [`apps/web/content/blogs/getting-started-with-open-source.md`](apps/web/content/blogs/getting-started-with-open-source.md) for a complete working example.
+See [`apps/web/content/blogs/what-is-cubosapiens.html`](apps/web/content/blogs/what-is-cubosapiens.html) for a complete working example.
 
 ---
 

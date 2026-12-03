@@ -261,7 +261,7 @@ cubosapiens/
 │   │   │   ├── components/   # Reusable React components
 │   │   │   └── lib/          # Utility functions
 │   │   ├── content/
-│   │   │   └── blogs/        # Markdown blog posts
+│   │   │   └── blogs/        # Static HTML blog posts
 │   │   └── public/           # Static assets
 │   └── api/                  # Hono.js API (Cloudflare Workers)
 │       ├── src/
