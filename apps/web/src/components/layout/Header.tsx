@@ -163,12 +163,6 @@ useEffect(() => {
 
   return (
     <>
-      {/* Inject Font Awesome once */}
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      />
-
       <div className="header-wrap relative">
         <header className="header flex items-center justify-between w-full px-4 lg:px-6">
 
