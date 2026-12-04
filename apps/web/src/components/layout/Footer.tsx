@@ -29,7 +29,7 @@ export default function Footer() {
 
           <div className="footer-brand">
             <Image
-              src="/logo.png"
+              src="/logo.webp"
               alt="logo"
               className="footer-brand-icon"
               width={100}

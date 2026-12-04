@@ -1,6 +1,7 @@
 "use client"
-import Link       from "next/link"
-import Image      from "next/image"
+
+import Link from "next/link"
+import HomeArcadeCard from "@/components/home/HomeArcadeCard"
 import type { Tool } from "@/types"
 
 interface ToolCardProps {
@@ -8,49 +9,12 @@ interface ToolCardProps {
   index: number
 }
 
-export default function ToolCard({ tool }: ToolCardProps)
-{
-  const card = (
-    <div className={`tool-card ${tool.isLive ? "tool-card-live" : "tool-card-soon"}`}>
-
-      <div className="tool-card-badge">
-        <span className={tool.isLive ? "badge-live" : "badge-soon"}>
-          {tool.isLive ? "LIVE" : "SOON"}
-        </span>
-      </div>
-
-      <div className="tool-card-icon">
-        {tool.icon.endsWith(".png") || tool.icon.endsWith(".svg") ? (
-          <Image
-            src={`/icons/${tool.icon}`}
-            alt={tool.name}
-            className="tool-card-icon-img"
-            width={48}
-            height={48}
-            unoptimized
-          />
-        ) : (
-          <span>{tool.icon}</span>
-        )}
-      </div>
-
-      <div>
-        <p className="tool-card-name">{tool.name}</p>
-        <p className="tool-card-desc">
-          {tool.description.length > 30
-            ? tool.description.slice(0, 30) + "…"
-            : tool.description}
-        </p>
-      </div>
-    </div>
-    
-      )
-  if(tool.isLive)
-    return <Link href={`/tools/${tool.slug}`}>{card}</Link>
-  return card
+export default function ToolCard({ tool, index }: ToolCardProps) {
+  if (!tool.isLive) return null
+  return <HomeArcadeCard kind="tool" item={tool} index={index} />
 }
-export function SeeMoreCard({ href, label }: { href: string; label: string })
-{
+
+export function SeeMoreCard({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href}>
       <div className="see-more-card">

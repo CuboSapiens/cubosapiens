@@ -1,13 +1,15 @@
-import { fetchTools }    from "@/lib/api"
-import AIFilter          from "@/components/ui/AIFilter"
+import { fetchTools }  from "@/lib/api"
+import AIFilter        from "@/components/ui/AIFilter"
 import type { Metadata } from "next"
 
+export const revalidate = 60
+
 export const metadata: Metadata = {
-  title:       "AI Tools — CUBOSAPIENS",
-  description: "Free AI-powered tools — chat, write, generate images, summarise, translate and more on CUBOSAPIENS.",
-  keywords:    ["free AI tools", "AI chat", "AI writer", "AI image generator", "AI summariser", "cubosapiens"],
-  authors:     [{ name: "AI Tools — CUBOSAPIENS", url: "https://cubosapiens.world/ai" }],
-  creator:     "CUBOSAPIENS",
+  title:        "AI Tools — CUBOSAPIENS",
+  description:  "Free AI-powered tools — intelligent workflows and discovery on CUBOSAPIENS.",
+  keywords:     ["free AI tools", "AI chat", "AI writer", "AI utilities", "cubosapiens"],
+  authors:      [{ name: "AI Tools — CUBOSAPIENS", url: "https://cubosapiens.world/ai" }],
+  creator:      "CUBOSAPIENS",
   metadataBase: new URL("https://cubosapiens.world/ai"),
   alternates: {
     canonical: "https://cubosapiens.world/ai",
@@ -45,29 +47,21 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function AIPage()
-{
-  // Fetch only tools tagged with category "ai" from the backend.
-  // next: { revalidate: 60 } is set inside fetchTools, so this is
-  // ISR-cached — not every request hits the database.
-  const tools = await fetchTools({ category: "ai" })
+export default async function AIPage() {
+  const rawTools   = await fetchTools({ category: "ai" })
+  const liveAiTools = rawTools.filter(t => t.isLive)
 
   return (
     <div className="page-container">
-
       <div className="page-hero">
         <span className="section-tag">Powered by AI</span>
-        <h1 className="page-hero-title">AI Tools</h1>
+        <h1 className="page-hero-title">AI Studio</h1>
         <p className="page-hero-sub">
-          {tools.length > 0
-            ? `${tools.length} tools · ${tools.filter(t => t.isLive).length} live · intelligent tools powered by the latest AI models`
-            : "Intelligent tools powered by the latest AI models"}
+          {liveAiTools.length} live AI tool{liveAiTools.length !== 1 ? "s" : ""} — instant browser access with zero accounts.
         </p>
       </div>
 
-      {/* AIFilter is a client component — handles search + filtering */}
-      <AIFilter tools={tools} />
-
+      <AIFilter tools={liveAiTools} />
     </div>
   )
 }

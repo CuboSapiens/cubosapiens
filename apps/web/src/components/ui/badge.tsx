@@ -20,7 +20,7 @@ export function Badge({ className, variant = "default", ...props }: BadgeProps) 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider font-mono whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-[3px] text-[10px] font-bold leading-none uppercase tracking-wider font-mono whitespace-nowrap",
         VARIANT_CLASSES[variant],
         className
       )}

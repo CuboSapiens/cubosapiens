@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import { fetchTools, fetchGames } from "@/lib/api"
 import { getAllBlogs } from "@/lib/blogLoader"
-import LocalTimeWidget from "@/components/LocalTimeWidget"
 import HomePageClient  from "@/components/home/HomePageClient"
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title:        "CUBOSAPIENS",
@@ -48,17 +49,19 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [tools, games] = await Promise.all([
+  const [rawTools, rawGames] = await Promise.all([
     fetchTools(),
     fetchGames(),
   ])
-  const blogs = getAllBlogs()
+
+  const liveTools = rawTools.filter(t => t.isLive)
+  const liveGames = rawGames.filter(g => g.isLive)
+  const blogs     = getAllBlogs()
 
   return (
     <div>
       <div className="hero-glow" />
-      <LocalTimeWidget />
-      <HomePageClient tools={tools} games={games} blogs={blogs} />
+      <HomePageClient tools={liveTools} games={liveGames} blogs={blogs} />
     </div>
   )
 }

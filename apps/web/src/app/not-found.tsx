@@ -1,28 +1,25 @@
 import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
-export default function NotFound()
-{
+export default function NotFound() {
   return (
-    <div className="page-container" style={{ textAlign: "center", paddingTop: "80px" }}>
-      <h1 style={{ fontFamily: "var(--font-display)", fontSize: "80px", color: "var(--brand)" }}>
-        404
-      </h1>
-      <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "24px", marginBottom: "12px" }}>
-        Page not found
-      </h2>
-      <p style={{ color: "var(--text-secondary)", marginBottom: "32px" }}>
-        The page you are looking for does not exist.
-      </p>
-      <Link href="/" style={{
-        background: "var(--brand)",
-        color: "white",
-        padding: "12px 28px",
-        borderRadius: "10px",
-        fontWeight: 600,
-        fontSize: "14px",
-      }}>
-        ← Back to Home
-      </Link>
+    <div className="page-container flex items-center justify-center py-20">
+      <div className="cg-goldbar-surface max-w-md w-full rounded-3xl p-10 text-center flex flex-col items-center gap-4">
+        <span className="font-mono text-7xl font-black text-[#C1FF72] leading-none">
+          404
+        </span>
+        <h1 className="text-2xl font-bold text-white">Page not found</h1>
+        <p className="text-sm text-white/65 leading-relaxed">
+          The tool, game, or article you are looking for does not exist or may have moved.
+        </p>
+        <Link href="/" className="mt-2">
+          <Button variant="brand" size="lg">
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to Home</span>
+          </Button>
+        </Link>
+      </div>
     </div>
   )
 }

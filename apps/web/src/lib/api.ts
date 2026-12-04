@@ -129,7 +129,9 @@ export async function trackVisit(): Promise<void>
 export async function fetchGames(): Promise<Games[]> {
 
   try {
-    const res = await fetch(`${API_URL}/api/games`)
+    const res = await fetch(`${API_URL}/api/games`, {
+      next: { revalidate: 60 },
+    })
 
     if (!res.ok) throw new Error("Failed to fetch games")
 
@@ -146,7 +148,9 @@ export async function fetchGames(): Promise<Games[]> {
 export async function fetchGame(slug: string): Promise<Games | null> {
 
   try {
-    const res = await fetch(`${API_URL}/api/games/${slug}`)
+    const res = await fetch(`${API_URL}/api/games/${slug}`, {
+      next: { revalidate: 60 },
+    })
 
     if (!res.ok) throw new Error("Game not found")
 

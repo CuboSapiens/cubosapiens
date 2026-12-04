@@ -31,7 +31,7 @@ interface Props {
 }
 
 type TabKey  = "all" | "games" | "tools" | "ai"
-type SortKey = "featured" | "live" | "alpha"
+type SortKey = "featured" | "alpha"
 
 export default function HomeExplorer({ tools, games }: Props) {
   const [tab, setTab]           = useState<TabKey>("all")
@@ -39,35 +39,40 @@ export default function HomeExplorer({ tools, games }: Props) {
   const [sort, setSort]         = useState<SortKey>("featured")
   const [query, setQuery]       = useState("")
 
+  const liveTools = useMemo(() => tools.filter(t => t.isLive), [tools])
+  const liveGames = useMemo(() => games.filter(g => g.isLive), [games])
+
   const categories = useMemo(() => {
     const set = new Set<string>()
     if (tab === "games") {
-      games.forEach(g => set.add(g.genre.toLowerCase()))
+      liveGames.forEach(g => set.add(g.genre.toLowerCase()))
     } else if (tab === "tools") {
-      tools.filter(t => t.category.toLowerCase() !== "ai").forEach(t => set.add(t.category.toLowerCase()))
+      liveTools
+        .filter(t => t.category.toLowerCase() !== "ai")
+        .forEach(t => set.add(t.category.toLowerCase()))
     } else if (tab === "ai") {
       set.add("ai")
     } else {
-      games.forEach(g => set.add(g.genre.toLowerCase()))
-      tools.forEach(t => set.add(t.category.toLowerCase()))
+      liveGames.forEach(g => set.add(g.genre.toLowerCase()))
+      liveTools.forEach(t => set.add(t.category.toLowerCase()))
     }
     return ["all", ...Array.from(set).sort()]
-  }, [tab, tools, games])
+  }, [tab, liveTools, liveGames])
 
   const entries = useMemo(() => {
     const q = query.trim().toLowerCase()
 
     const combined: Array<{ kind: "game" | "tool"; item: Games | Tool; cat: string }> = []
     if (tab === "all" || tab === "games") {
-      games.forEach(g => combined.push({ kind: "game", item: g, cat: g.genre.toLowerCase() }))
+      liveGames.forEach(g => combined.push({ kind: "game", item: g, cat: g.genre.toLowerCase() }))
     }
     if (tab === "all" || tab === "tools") {
-      tools
+      liveTools
         .filter(t => t.category.toLowerCase() !== "ai")
         .forEach(t => combined.push({ kind: "tool", item: t, cat: t.category.toLowerCase() }))
     }
     if (tab === "all" || tab === "ai") {
-      tools
+      liveTools
         .filter(t => t.category.toLowerCase() === "ai")
         .forEach(t => combined.push({ kind: "tool", item: t, cat: "ai" }))
     }
@@ -84,16 +89,10 @@ export default function HomeExplorer({ tools, games }: Props) {
 
     return filtered.sort((a, b) => {
       if (sort === "alpha") return a.item.name.localeCompare(b.item.name)
-      if (sort === "live") {
-        if (a.item.isLive !== b.item.isLive) return a.item.isLive ? -1 : 1
-        return a.item.name.localeCompare(b.item.name)
-      }
-      // featured first, then live, then order
       if (a.item.isFeatured !== b.item.isFeatured) return a.item.isFeatured ? -1 : 1
-      if (a.item.isLive !== b.item.isLive) return a.item.isLive ? -1 : 1
       return (a.item.order ?? 99) - (b.item.order ?? 99)
     })
-  }, [tab, category, sort, query, tools, games])
+  }, [tab, category, sort, query, liveTools, liveGames])
 
   function handleTabChange(next: string) {
     setTab(next as TabKey)
@@ -112,7 +111,7 @@ export default function HomeExplorer({ tools, games }: Props) {
             <Badge variant="default">{entries.length}</Badge>
           </div>
           <p className="cg-section-sub">
-            Filter across games, utilities, PDF tools, and AI apps in real time.
+            Filter across live games, utilities, PDF tools, and AI apps in real time.
           </p>
         </div>
 
@@ -130,13 +129,13 @@ export default function HomeExplorer({ tools, games }: Props) {
       <div className="cg-explorer-bar">
         <Tabs value={tab} onValueChange={handleTabChange} className="w-auto">
           <TabsList>
-            <TabsTrigger value="all">All ({tools.length + games.length})</TabsTrigger>
-            <TabsTrigger value="games">Games ({games.length})</TabsTrigger>
+            <TabsTrigger value="all">All ({liveTools.length + liveGames.length})</TabsTrigger>
+            <TabsTrigger value="games">Games ({liveGames.length})</TabsTrigger>
             <TabsTrigger value="tools">
-              Tools ({tools.filter(t => t.category.toLowerCase() !== "ai").length})
+              Tools ({liveTools.filter(t => t.category.toLowerCase() !== "ai").length})
             </TabsTrigger>
             <TabsTrigger value="ai">
-              AI ({tools.filter(t => t.category.toLowerCase() === "ai").length})
+              AI ({liveTools.filter(t => t.category.toLowerCase() === "ai").length})
             </TabsTrigger>
           </TabsList>
         </Tabs>
@@ -192,7 +191,6 @@ export default function HomeExplorer({ tools, games }: Props) {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="featured" label="Featured First">Featured First</SelectItem>
-              <SelectItem value="live" label="Live Only First">Live Only First</SelectItem>
               <SelectItem value="alpha" label="Title (A–Z)">Title (A–Z)</SelectItem>
             </SelectContent>
           </Select>
@@ -207,6 +205,7 @@ export default function HomeExplorer({ tools, games }: Props) {
               kind={entry.kind}
               item={entry.item}
               index={i}
+              compact
             />
           ))}
         </div>

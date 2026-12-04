@@ -7,18 +7,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap>
   const [tools, games] = await Promise.all([fetchTools(), fetchGames()])
   const blogs = getAllBlogs()
 
-  const toolPages = tools.map(tool => ({
-    url:             `https://cubosapiens.world/tools/${tool.slug}`,
-    lastModified:    new Date(tool.createdAt),
-    changeFrequency: "weekly" as const,
-    priority:        tool.isLive ? 0.8 : 0.4,
-  }))
-  const gamePages = games.map(game => ({
-    url:             `https://cubosapiens.world/games/${game.slug}`,
-    lastModified:    new Date(game.createdAt),
-    changeFrequency: "weekly" as const,
-    priority:        game.isLive ? 0.9 : 0.4,
-  }))
+  const toolPages = tools
+    .filter(tool => tool.isLive)
+    .map(tool => ({
+      url:             `https://cubosapiens.world/tools/${tool.slug}`,
+      lastModified:    new Date(tool.createdAt),
+      changeFrequency: "weekly" as const,
+      priority:        0.8,
+    }))
+  const gamePages = games
+    .filter(game => game.isLive)
+    .map(game => ({
+      url:             `https://cubosapiens.world/games/${game.slug}`,
+      lastModified:    new Date(game.createdAt),
+      changeFrequency: "weekly" as const,
+      priority:        0.9,
+    }))
   const blogPages = blogs.map(blog => ({
     url:             `https://cubosapiens.world/blog/${blog.slug}`,
     lastModified:    new Date(blog.updatedDate || blog.date),

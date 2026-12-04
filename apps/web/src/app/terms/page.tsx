@@ -18,7 +18,7 @@ export default function TermsPage()
         <p className="page-hero-sub">Last updated: 15 March 2026. By using CUBOSAPIENS you agree to these terms.</p>
       </div>
 
-      <div className="legal-content">
+      <div className="legal-content cg-goldbar-surface rounded-3xl p-7 md:p-10">
 
         <h2>1. Acceptance of Terms</h2>
         <p>By accessing or using cubosapiens.world or any of its tool subdomains, you agree to be bound by these Terms of Use. If you do not agree to these terms, please do not use our platform. These terms apply to all visitors and users of CUBOSAPIENS.</p>

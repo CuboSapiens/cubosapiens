@@ -1,21 +1,13 @@
 "use client"
 
-import { useState }  from "react"
-import ToolCard      from "@/components/ui/ToolCard"
-import GameCard      from "@/components/ui/GameCard"
-import BlogCard      from "@/components/blog/BlogCard"
-import type { Tool, Games, BlogPostMeta } from "@/types"
-
-const categories = [
-  { key: "all",       label: "All"       },
-  { key: "image",     label: "Image"     },
-  { key: "pdf",       label: "PDF"       },
-  { key: "generator", label: "Generator" },
-  { key: "text",      label: "Text"      },
-  { key: "converter", label: "Converter" },
-  { key: "game",      label: "Games"     },
-  { key: "blog",      label: "Blogs"     },
-]
+import { useMemo, useState } from "react"
+import { Search, X } from "lucide-react"
+import HomeArcadeCard from "@/components/home/HomeArcadeCard"
+import BlogCard       from "@/components/blog/BlogCard"
+import { Badge }      from "@/components/ui/badge"
+import { Input }      from "@/components/ui/input"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import type { BlogPostMeta, Games, Tool } from "@/types"
 
 interface Props {
   tools:        Tool[]
@@ -24,116 +16,117 @@ interface Props {
   initialQuery: string
 }
 
-// Our unified type for the search array
 type SearchItem =
-  | (Tool & { itemType: "tool"; unifiedCategory: string })
-  | (Games & { itemType: "game"; unifiedCategory: string })
-  | (BlogPostMeta & { itemType: "blog"; unifiedCategory: string })
+  | { itemType: "tool"; item: Tool; cat: string }
+  | { itemType: "game"; item: Games; cat: string }
+  | { itemType: "blog"; item: BlogPostMeta; cat: "blog" }
 
-export default function SearchResults({ tools, games, blogs = [], initialQuery }: Props)
-{
-  const [query,  setQuery]  = useState(initialQuery)
+export default function SearchResults({
+  tools,
+  games,
+  blogs = [],
+  initialQuery,
+}: Props) {
+  const [query, setQuery]   = useState(initialQuery)
   const [active, setActive] = useState("all")
 
-  const allItems: SearchItem[] = [
-    ...tools.map((t): SearchItem => ({ ...t, itemType: "tool", unifiedCategory: t.category })),
-    ...games.map((g): SearchItem => ({
-      ...g,
-      itemType: "game",
-      unifiedCategory: "game",
-    })),
-    ...blogs.map((b): SearchItem => ({
-      ...b,
-      itemType: "blog",
-      unifiedCategory: "blog",
-    })),
-  ]
+  const liveTools = useMemo(() => tools.filter(t => t.isLive), [tools])
+  const liveGames = useMemo(() => games.filter(g => g.isLive), [games])
 
-  const results = allItems.filter(item => {
-    const matchCat = active === "all" || item.unifiedCategory === active
-    const q        = query.toLowerCase()
+  const allItems = useMemo<SearchItem[]>(
+    () => [
+      ...liveGames.map(g => ({ itemType: "game" as const, item: g, cat: g.genre.toLowerCase() })),
+      ...liveTools.map(t => ({ itemType: "tool" as const, item: t, cat: t.category.toLowerCase() })),
+      ...blogs.map(b => ({ itemType: "blog" as const, item: b, cat: "blog" as const })),
+    ],
+    [liveGames, liveTools, blogs]
+  )
 
-    if (item.itemType === "blog") {
-      const matchSearch = !q ||
-        item.title.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        item.tags.some(t => t.toLowerCase().includes(q)) ||
-        item.keywords.some(k => k.toLowerCase().includes(q))
-      return matchCat && matchSearch
-    }
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return allItems.filter(entry => {
+      const matchCat =
+        active === "all" ||
+        (active === "game" && entry.itemType === "game") ||
+        (active === "tool" && entry.itemType === "tool") ||
+        (active === "blog" && entry.itemType === "blog")
 
-    const matchSearch = !q ||
-      item.name.toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q) ||
-      item.unifiedCategory.toLowerCase().includes(q)
+      if (!matchCat) return false
+      if (!q) return true
 
-    return matchCat && matchSearch
-  })
+      if (entry.itemType === "blog") {
+        return (
+          entry.item.title.toLowerCase().includes(q) ||
+          entry.item.description.toLowerCase().includes(q) ||
+          entry.item.tags.some(t => t.toLowerCase().includes(q)) ||
+          entry.item.keywords.some(k => k.toLowerCase().includes(q))
+        )
+      }
+
+      return (
+        entry.item.name.toLowerCase().includes(q) ||
+        entry.item.description.toLowerCase().includes(q) ||
+        entry.cat.includes(q)
+      )
+    })
+  }, [allItems, active, query])
+
   return (
-    <>
-      <div className="tools-search-wrap">
-        <input
-          className="tools-search"
-          placeholder="Search tools, games, and blogs..."
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-          autoFocus
-        />
+    <div className="flex flex-col gap-6">
+      <div className="cg-explorer-bar mb-0">
+        <div className="w-full sm:w-96">
+          <Input
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder="Search live tools, games, and blogs..."
+            aria-label="Search everything"
+            autoFocus
+            leftIcon={<Search className="h-3.5 w-3.5" />}
+            rightSlot={
+              query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="text-white/50 hover:text-white cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              ) : null
+            }
+          />
+        </div>
+
+        <Badge variant="brand">{results.length} Result{results.length !== 1 ? "s" : ""}</Badge>
       </div>
 
-      <div className="filter-tabs">
-        {categories.map(cat => (
-          <button
-            key={cat.key}
-            className={`filter-tab ${active === cat.key ? "filter-tab-active" : ""}`}
-            onClick={() => setActive(cat.key)}
-          >
-            {cat.label}
-          </button>
-        ))}
-      </div>
-
-      <p className="tools-count">
-        {results.length} result{results.length !== 1 ? "s" : ""}
-      </p>
+      <Tabs value={active} onValueChange={setActive}>
+        <TabsList>
+          <TabsTrigger value="all">All ({allItems.length})</TabsTrigger>
+          <TabsTrigger value="game">Games ({liveGames.length})</TabsTrigger>
+          <TabsTrigger value="tool">Tools ({liveTools.length})</TabsTrigger>
+          <TabsTrigger value="blog">Blogs ({blogs.length})</TabsTrigger>
+        </TabsList>
+      </Tabs>
 
       {results.length > 0 ? (
-        <div className="tool-grid">
-          {results.map((item, i) => {
-            if (item.itemType === "tool") {
-              return (
-                <ToolCard
-                  key={`tool-${item.id}`}
-                  tool={item as Tool}
-                  index={i}
-                />
-              )
+        <div className="cg-catalog-grid">
+          {results.map((entry, i) => {
+            if (entry.itemType === "tool") {
+              return <HomeArcadeCard key={`tool-${entry.item.id}`} kind="tool" item={entry.item} index={i} />
             }
-
-            if (item.itemType === "game") {
-              return (
-                <GameCard
-                  key={`game-${item.id}`}
-                  game={item as Games}
-                  index={i}
-                />
-              )
+            if (entry.itemType === "game") {
+              return <HomeArcadeCard key={`game-${entry.item.id}`} kind="game" item={entry.item} index={i} />
             }
-
-            return (
-              <BlogCard
-                key={`blog-${item.slug}`}
-                blog={item as BlogPostMeta}
-              />
-            )
+            return <BlogCard key={`blog-${entry.item.slug}`} blog={entry.item} />
           })}
         </div>
       ) : (
         <div className="empty-state">
           <p>No results found</p>
-          <span>Try different keywords or browse all categories</span>
+          <span>Try different keywords or switch tabs above.</span>
         </div>
       )}
-    </>
+    </div>
   )
 }

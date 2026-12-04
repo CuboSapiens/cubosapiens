@@ -18,7 +18,7 @@ export default function CookiesPage()
         <p className="page-hero-sub">Last updated: 15 March 2026. We use as few cookies as possible.</p>
       </div>
 
-      <div className="legal-content">
+      <div className="legal-content cg-goldbar-surface rounded-3xl p-7 md:p-10">
 
         <h2>1. What Are Cookies</h2>
         <p>Cookies are small text files that a website stores on your device when you visit. They are widely used to make websites work efficiently, remember your preferences, and provide information to website owners. CUBOSAPIENS uses a minimal number of cookies and browser storage items.</p>

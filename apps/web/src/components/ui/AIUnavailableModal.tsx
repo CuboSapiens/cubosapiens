@@ -1,7 +1,9 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
+
+const emptySubscribe = () => () => {}
 
 interface Props {
   open: boolean
@@ -9,11 +11,7 @@ interface Props {
 }
 
 export default function AIUnavailableModal({ open, onClose }: Props) {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
 
   useEffect(() => {
     if (open) {

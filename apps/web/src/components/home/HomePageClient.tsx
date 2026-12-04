@@ -2,14 +2,13 @@
 
 import Link from "next/link"
 import { ArrowRight, FileText, Gamepad2, Sparkles, Wrench } from "lucide-react"
-import HomeArcadeCard  from "@/components/home/HomeArcadeCard"
-import HomeSidebarRail from "@/components/home/HomeSidebarRail"
-import HomeExplorer    from "@/components/home/HomeExplorer"
+import HomeArcadeCard     from "@/components/home/HomeArcadeCard"
+import HomeExplorer       from "@/components/home/HomeExplorer"
 import OnboardingGreeting from "@/components/ui/OnboardingGreeting"
-import AiAccessButton  from "@/components/ui/AIAccessButton"
-import { Badge }       from "@/components/ui/badge"
-import { Button }      from "@/components/ui/button"
-import { ScrollRail }  from "@/components/ui/scroll-rail"
+import AiAccessButton     from "@/components/ui/AIAccessButton"
+import { Badge }          from "@/components/ui/badge"
+import { Button }         from "@/components/ui/button"
+import { ScrollRail }     from "@/components/ui/scroll-rail"
 import type { BlogPostMeta, Games, Tool } from "@/types"
 import { formatDate, TAG_LABELS } from "@/lib/utils"
 
@@ -20,45 +19,32 @@ interface Props {
 }
 
 export default function HomePageClient({ tools, games, blogs }: Props) {
-  const aiTools   = tools.filter(t => t.category.toLowerCase() === "ai")
-  const aiHasLive = aiTools.some(t => t.isLive)
+  const liveTools = tools.filter(t => t.isLive)
+  const liveGames = games.filter(g => g.isLive)
 
-  // Featured Games: prioritized by isFeatured === true, then live games so the rail is rich
+  const aiTools   = liveTools.filter(t => t.category.toLowerCase() === "ai")
+  const aiHasLive = aiTools.length > 0
+
+  // Featured Games: prioritized by isFeatured === true, then remaining live games
   const featuredGames = [
-    ...games.filter(g => g.isFeatured),
-    ...games.filter(g => !g.isFeatured && g.isLive),
-    ...games.filter(g => !g.isFeatured && !g.isLive).slice(0, 3),
+    ...liveGames.filter(g => g.isFeatured),
+    ...liveGames.filter(g => !g.isFeatured),
   ]
 
-  // Featured Tools: strictly API isFeatured === true (8 live tools), falling back to live tools if empty
-  const featuredTools = tools.filter(t => t.isFeatured)
+  // Featured Tools: live API isFeatured === true tools
+  const featuredTools = liveTools.filter(t => t.isFeatured)
   const featuredToolsList =
-    featuredTools.length > 0 ? featuredTools : tools.filter(t => t.isLive).slice(0, 8)
+    featuredTools.length > 0 ? featuredTools : liveTools.slice(0, 8)
 
-  // PDF Tools: case-insensitive match so "PDF" (pdf-merger) and "pdf" (pdf-reader, pdf-splitter) are all included
-  const pdfTools = tools.filter(t => t.category.toLowerCase() === "pdf")
+  // Live PDF Tools (case-insensitive category match)
+  const pdfTools = liveTools.filter(t => t.category.toLowerCase() === "pdf")
 
-  // Top Spotlight picks for the CrazyGames hero bento mosaic
-  const spotlightGames = featuredGames.filter(g => g.isLive).slice(0, 2)
-  const spotlightTools = featuredToolsList.filter(t => t.isLive).slice(0, 4)
-
-  const liveToolsCount = tools.filter(t => t.isLive).length
-  const liveGamesCount = games.filter(g => g.isLive).length
+  // Top Spotlight picks for hero mosaic
+  const spotlightGames = featuredGames.slice(0, 2)
+  const spotlightTools = featuredToolsList.slice(0, 4)
 
   return (
-    <div className="cg-shell">
-      <HomeSidebarRail
-        counts={{
-          featuredGames: featuredGames.length,
-          featuredTools: featuredToolsList.length,
-          pdfTools:      pdfTools.length,
-          allGames:      games.length,
-          allTools:      tools.length,
-          aiTools:       aiTools.length,
-          blogs:         blogs.length,
-        }}
-      />
-
+    <div className="cg-page-wrap">
       <div className="cg-main">
         {/* Mobile quick-jump strip */}
         <div className="cg-mobile-strip">
@@ -110,7 +96,7 @@ export default function HomePageClient({ tools, games, blogs }: Props) {
               <Link href="/tools">
                 <Button variant="outline" size="lg">
                   <Wrench className="h-4 w-4" />
-                  <span>Browse {liveToolsCount} Live Tools</span>
+                  <span>Browse {liveTools.length} Tools</span>
                 </Button>
               </Link>
 
@@ -125,11 +111,11 @@ export default function HomePageClient({ tools, games, blogs }: Props) {
 
             <div className="cg-hero-metrics">
               <div className="cg-metric">
-                <strong>{liveGamesCount}</strong>
+                <strong>{liveGames.length}</strong>
                 <span>Live Games</span>
               </div>
               <div className="cg-metric">
-                <strong>{liveToolsCount}</strong>
+                <strong>{liveTools.length}</strong>
                 <span>Live Tools</span>
               </div>
               <div className="cg-metric">
@@ -167,98 +153,104 @@ export default function HomePageClient({ tools, games, blogs }: Props) {
         </section>
 
         {/* ── 2. FEATURED GAMES SECTION ── */}
-        <section id="featured-games" className="cg-section">
-          <div className="cg-section-header">
-            <div>
-              <div className="cg-section-title-row">
-                <span className="cg-section-icon">
-                  <Gamepad2 className="h-4 w-4" />
-                </span>
-                <h2 className="cg-section-title">Featured Games</h2>
-                <Badge variant="brand">{featuredGames.length}</Badge>
+        {featuredGames.length > 0 && (
+          <section id="featured-games" className="cg-section">
+            <div className="cg-section-header">
+              <div>
+                <div className="cg-section-title-row">
+                  <span className="cg-section-icon">
+                    <Gamepad2 className="h-4 w-4" />
+                  </span>
+                  <h2 className="cg-section-title">Featured Games</h2>
+                  <Badge variant="brand">{featuredGames.length}</Badge>
+                </div>
+                <p className="cg-section-sub">
+                  Instant HTML5 arcade, puzzle, and strategy games — zero downloads required.
+                </p>
               </div>
-              <p className="cg-section-sub">
-                Instant HTML5 arcade, puzzle, and strategy games — zero downloads required.
-              </p>
+
+              <Link href="/games" className="cg-see-all-link">
+                <span>All Games</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
 
-            <Link href="/games" className="cg-see-all-link">
-              <span>All Games</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <ScrollRail ariaLabel="Featured Games">
-            {featuredGames.map((game, i) => (
-              <div key={game.id} className="cg-rail-item">
-                <HomeArcadeCard kind="game" item={game} index={i} />
-              </div>
-            ))}
-          </ScrollRail>
-        </section>
+            <ScrollRail ariaLabel="Featured Games">
+              {featuredGames.map((game, i) => (
+                <div key={game.id} className="cg-rail-item">
+                  <HomeArcadeCard kind="game" item={game} index={i} />
+                </div>
+              ))}
+            </ScrollRail>
+          </section>
+        )}
 
         {/* ── 3. FEATURED TOOLS SECTION ── */}
-        <section id="featured-tools" className="cg-section">
-          <div className="cg-section-header">
-            <div>
-              <div className="cg-section-title-row">
-                <span className="cg-section-icon">
-                  <Sparkles className="h-4 w-4" />
-                </span>
-                <h2 className="cg-section-title">Featured Tools</h2>
-                <Badge variant="brand">{featuredToolsList.length}</Badge>
+        {featuredToolsList.length > 0 && (
+          <section id="featured-tools" className="cg-section">
+            <div className="cg-section-header">
+              <div>
+                <div className="cg-section-title-row">
+                  <span className="cg-section-icon">
+                    <Sparkles className="h-4 w-4" />
+                  </span>
+                  <h2 className="cg-section-title">Featured Tools</h2>
+                  <Badge variant="brand">{featuredToolsList.length}</Badge>
+                </div>
+                <p className="cg-section-sub">
+                  Most-used client-side utilities — private, fast, and built to run locally in your browser.
+                </p>
               </div>
-              <p className="cg-section-sub">
-                Most-used client-side utilities — private, fast, and built to run locally in your browser.
-              </p>
+
+              <Link href="/tools" className="cg-see-all-link">
+                <span>All Tools</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
 
-            <Link href="/tools" className="cg-see-all-link">
-              <span>All Tools</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <ScrollRail ariaLabel="Featured Tools">
-            {featuredToolsList.map((tool, i) => (
-              <div key={tool.id} className="cg-rail-item">
-                <HomeArcadeCard kind="tool" item={tool} index={i + 1} />
-              </div>
-            ))}
-          </ScrollRail>
-        </section>
+            <ScrollRail ariaLabel="Featured Tools">
+              {featuredToolsList.map((tool, i) => (
+                <div key={tool.id} className="cg-rail-item">
+                  <HomeArcadeCard kind="tool" item={tool} index={i + 1} />
+                </div>
+              ))}
+            </ScrollRail>
+          </section>
+        )}
 
         {/* ── 4. PDF TOOLS SECTION ── */}
-        <section id="pdf-tools" className="cg-section cg-pdf-spotlight">
-          <div className="cg-section-header">
-            <div>
-              <div className="cg-section-title-row">
-                <span className="cg-section-icon cg-section-icon-pdf">
-                  <FileText className="h-4 w-4" />
-                </span>
-                <h2 className="cg-section-title">PDF Tools</h2>
-                <Badge variant="secondary">{pdfTools.length} Utilities</Badge>
+        {pdfTools.length > 0 && (
+          <section id="pdf-tools" className="cg-section cg-pdf-spotlight">
+            <div className="cg-section-header">
+              <div>
+                <div className="cg-section-title-row">
+                  <span className="cg-section-icon">
+                    <FileText className="h-4 w-4" />
+                  </span>
+                  <h2 className="cg-section-title">PDF Tools</h2>
+                  <Badge variant="brand">{pdfTools.length} Live</Badge>
+                </div>
+                <p className="cg-section-sub">
+                  Merge and read PDFs securely in your browser — your documents never leave your device.
+                </p>
               </div>
-              <p className="cg-section-sub">
-                Merge, read, and split PDFs securely in your browser — your documents never leave your device.
-              </p>
+
+              <Link href="/tools" className="cg-see-all-link">
+                <span>Explore Tool Hub</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
 
-            <Link href="/tools" className="cg-see-all-link">
-              <span>Explore Tool Hub</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+            <div className="cg-pdf-grid">
+              {pdfTools.map((tool, i) => (
+                <HomeArcadeCard key={tool.id} kind="tool" item={tool} index={i + 3} />
+              ))}
+            </div>
+          </section>
+        )}
 
-          <div className="cg-pdf-grid">
-            {pdfTools.map((tool, i) => (
-              <HomeArcadeCard key={tool.id} kind="tool" item={tool} index={i + 3} />
-            ))}
-          </div>
-        </section>
-
-        {/* ── 5. INTERACTIVE EXPLORE CATALOG (TABS + SEARCH + DROPDOWN + SELECT) ── */}
-        <HomeExplorer tools={tools} games={games} />
+        {/* ── 5. INTERACTIVE EXPLORE CATALOG ── */}
+        <HomeExplorer tools={liveTools} games={liveGames} />
 
         {/* ── 6. LATEST GUIDES & BLOGS ── */}
         {blogs.length > 0 && (

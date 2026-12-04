@@ -11,7 +11,7 @@ export default function BlogCard({ blog, variant = "default" }: Props) {
   return (
     <Link
       href={`/blog/${blog.slug}`}
-      className={`blog-card ${variant === "featured" ? "blog-card-featured" : ""}`}
+      className={`blog-card cg-goldbar-surface ${variant === "featured" ? "blog-card-featured" : ""}`}
     >
       <div className="blog-card-top">
         <div className="blog-card-tags">

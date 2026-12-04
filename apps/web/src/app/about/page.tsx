@@ -1,4 +1,9 @@
 import Link from "next/link"
+import { fetchGames, fetchTools } from "@/lib/api"
+import { getAllBlogs } from "@/lib/blogLoader"
+import HomeArcadeCard from "@/components/home/HomeArcadeCard"
+
+export const revalidate = 60
 
 export const metadata = {
   title:       "About",
@@ -10,8 +15,18 @@ export const metadata = {
   },
 }
 
-export default function AboutPage()
-{
+export default async function AboutPage() {
+  const [rawTools, rawGames] = await Promise.all([
+    fetchTools(),
+    fetchGames(),
+  ])
+
+  const liveTools     = rawTools.filter(t => t.isLive)
+  const liveGames     = rawGames.filter(g => g.isLive)
+  const blogs         = getAllBlogs()
+  const featuredTools = liveTools.filter(t => t.isFeatured).slice(0, 8)
+  const showcaseTools = featuredTools.length > 0 ? featuredTools : liveTools.slice(0, 8)
+
   const values = [
     {
       icon:  "fa-solid fa-shield-halved",
@@ -21,7 +36,7 @@ export default function AboutPage()
     {
       icon:  "fa-solid fa-infinity",
       title: "Always Free",
-      desc:  "Core tools will always be completely free. We sustain the platform through non-intrusive advertising — never paywalls.",
+      desc:  "Core tools and games will always be completely free. We sustain the platform through non-intrusive advertising — never paywalls.",
     },
     {
       icon:  "fa-solid fa-earth-asia",
@@ -31,28 +46,19 @@ export default function AboutPage()
     {
       icon:  "fa-solid fa-code-branch",
       title: "Open Source",
-      desc:  "CUBOSAPIENS is fully open source on GitHub. Developers can contribute tools, fix bugs, or build entirely new features.",
+      desc:  "CUBOSAPIENS is fully open source on GitHub. Developers can contribute tools, games, blogs, or fix bugs together.",
     },
   ]
 
   const stats = [
-    { value: "10+",  label: "Live Tools"      },
-    { value: "Free", label: "Always"           },
-    { value: "0",    label: "Accounts Needed"  },
-    { value: "100%", label: "Browser-Based"    },
-  ]
-
-  const tools = [
-    { name: "GPS CAM",         desc: "Stamp your GPS location, satellite map, date and time onto any photo — entirely in your browser.",     slug: "gps-cam"          },
-    { name: "QR Generator",    desc: "Generate QR codes for any URL, text, or contact information instantly.",                               slug: "qr-generator"     },
-    { name: "Image Compressor",desc: "Reduce image file size without losing quality.",                                                       slug: "image-compressor" },
-    { name: "PDF Merger",      desc: "Combine multiple PDF files into one with a single click.",                                             slug: "pdf-merger"       },
-    { name: "Word Counter",    desc: "Count words, characters, sentences and estimate reading time instantly.",                              slug: "word-counter"     },
+    { value: String(liveTools.length), label: "Live Tools" },
+    { value: String(liveGames.length), label: "Playable Games" },
+    { value: String(blogs.length),     label: "Guides & Blogs" },
+    { value: "0",                      label: "Accounts Needed" },
   ]
 
   return (
     <div className="page-container">
-
       {/* Hero */}
       <div className="page-hero">
         <span className="section-tag">Our story</span>
@@ -64,10 +70,10 @@ export default function AboutPage()
         </p>
       </div>
 
-      {/* Stats */}
+      {/* Dynamic Stats */}
       <div className="about-stats">
         {stats.map((s, i) => (
-          <div key={i} className="about-stat-item">
+          <div key={i} className="about-stat-item cg-goldbar-surface">
             <span className="about-stat-value">{s.value}</span>
             <span className="about-stat-label">{s.label}</span>
           </div>
@@ -77,9 +83,9 @@ export default function AboutPage()
       {/* Values */}
       <div className="about-values">
         {values.map((v, i) => (
-          <div key={i} className="about-card">
+          <div key={i} className="about-card cg-goldbar-surface">
             <div className="about-card-icon-wrap">
-              <i className={v.icon}></i>
+              <i className={v.icon} aria-hidden="true" />
             </div>
             <h3 className="about-card-title">{v.title}</h3>
             <p className="about-card-desc">{v.desc}</p>
@@ -87,62 +93,56 @@ export default function AboutPage()
         ))}
       </div>
 
-      {/* Story */}
-      <div className="about-section">
+      {/* Dynamic Featured Tools */}
+      {showcaseTools.length > 0 && (
+        <div className="mb-14">
+          <div className="cg-section-header">
+            <div>
+              <h2 className="cg-section-title">Featured Live Tools</h2>
+              <p className="cg-section-sub">
+                Pulled live from the CUBOSAPIENS catalog — click any card to open.
+              </p>
+            </div>
+            <Link href="/tools" className="cg-see-all-link">
+              <span>All {liveTools.length} Tools</span>
+              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="cg-catalog-grid">
+            {showcaseTools.map((tool, i) => (
+              <HomeArcadeCard key={tool.id} kind="tool" item={tool} index={i} />
+            ))}
+          </div>
+        </div>
+      )}
 
-        <h2 className="about-heading">The Problem We Solve</h2>
+      {/* Story */}
+      <div className="about-section cg-goldbar-surface rounded-3xl p-8 md:p-10">
+        <h2 className="about-heading" style={{ marginTop: 0 }}>The Problem We Solve</h2>
         <p className="about-text">
-          Every day, millions of people search separately for an image compressor, a QR code generator, a PDF merger, a word counter. Each search leads to a different website — some with paywalls, some requiring sign-ups, some cluttered with ads, some that do not work on mobile. This is a frustrating, time-consuming experience that most people just accept as normal.
+          Every day, millions of people search separately for an image editor, a QR code generator, a PDF merger, or a quick JSON formatter. Each search leads to a different website — some with paywalls, some requiring sign-ups, some cluttered with ads, some that do not work on mobile.
         </p>
         <p className="about-text">
-          CUBOSAPIENS exists to solve this. We are building a single destination where developers, students, professionals, and everyday internet users can find every tool they need — organised, fast, free, and always available in the browser.
+          CUBOSAPIENS exists to solve this. We are building a single destination where developers, students, professionals, and everyday internet users can find every tool and browser game they need — organised, fast, free, and always available.
         </p>
 
         <h2 className="about-heading">How It Works</h2>
         <p className="about-text">
-          Each tool on CUBOSAPIENS is an independent microservice deployed on its own subdomain. This means tools are isolated from each other — one tool being updated or having an issue never affects the others. When you open a tool, it runs entirely within your browser using modern Web APIs. No server receives your files. No data leaves your device.
+          Each tool and game on CUBOSAPIENS is an independent module isolated from the rest of the platform. When you open a tool, it runs inside your browser using modern Web APIs so your documents and images stay on your device.
         </p>
-        <p className="about-text">
-          The main platform at cubosapiens.world serves as the directory and launcher — pulling the tool list from our database and presenting them in a clean, fast interface. Clicking a tool opens it within the platform in a YouTube-style layout with recommended tools alongside.
-        </p>
-
-        <h2 className="about-heading">Our Tools</h2>
-        <p className="about-text">Here are some of the tools currently available on CUBOSAPIENS:</p>
-        <div className="about-tools-grid">
-          {tools.map((t, i) => (
-            <Link key={i} href={`/tools/${t.slug}`} className="about-tool-card">
-              <p className="about-tool-name">{t.name}</p>
-              <p className="about-tool-desc">{t.desc}</p>
-            </Link>
-          ))}
-        </div>
 
         <h2 className="about-heading">The Technology</h2>
         <p className="about-text">
-          CUBOSAPIENS is built with a modern, production-grade stack. The frontend is built with Next.js 16 and TypeScript, deployed on Cloudflare Pages for instant global delivery across 200+ cities. The REST API is built with Hono.js running on Cloudflare Workers at the edge. Tool metadata is stored in PostgreSQL on Supabase.
-        </p>
-        <p className="about-text">
-          The entire codebase is open source on GitHub. We use a Turborepo monorepo structure with each tool as an independent deployment, allowing contributors to build and deploy new tools without touching the main platform.
+          CUBOSAPIENS is built with Next.js 16 and TypeScript on Cloudflare edge infrastructure, paired with a Hono.js REST API on Cloudflare Workers and PostgreSQL on Supabase inside a Turborepo monorepo.
         </p>
 
         <h2 className="about-heading">Open Source and Community</h2>
         <p className="about-text">
-          CUBOSAPIENS is participating in GirlScript Summer of Code (GSSoC) 2025. We welcome contributors of all skill levels — whether you want to fix a bug, improve the UI, write documentation, or build an entirely new tool. Every contribution helps make the platform better for everyone.
-        </p>
-        <p className="about-text">
-          If you are a developer who wants to contribute a tool, check out our contribution guide on GitHub. If you have an idea for a tool you wish existed, open an issue and we will prioritise it.
-        </p>
-
-        <h2 className="about-heading">What is Coming Next</h2>
-        <p className="about-text">
-          We are actively building more tools across image processing, PDF utilities, text tools, converters, and developer utilities. We are also building a games section with browser-based games and an AI tools section powered by large language models.
-        </p>
-        <p className="about-text">
-          Our long-term vision is a platform with 50+ tools covering every common task an internet user might need — a true one-stop destination for free browser utilities.
+          CUBOSAPIENS participates in GirlScript Summer of Code (GSSoC) 2026 and welcomes contributors of all skill levels — from building new standalone tools and HTML5 games to writing static HTML blog guides and improving UI accessibility.
         </p>
 
         <h2 className="about-heading">Get Involved</h2>
-        <p className="about-text">
+        <p className="about-text" style={{ marginBottom: 0 }}>
           Have a tool idea? Found a bug? Want to collaborate or contribute?{" "}
           <Link href="/contact" className="about-link">Contact us</Link>{" "}
           or find us on{" "}
@@ -150,7 +150,6 @@ export default function AboutPage()
           <a href="https://www.youtube.com/channel/UCsG60rRXZ302vmYDYg4j97g" target="_blank" rel="noopener noreferrer" className="about-link">YouTube</a>, and{" "}
           <a href="https://www.linkedin.com/company/cubosapiens" target="_blank" rel="noopener noreferrer" className="about-link">LinkedIn</a>.
         </p>
-
       </div>
     </div>
   )
