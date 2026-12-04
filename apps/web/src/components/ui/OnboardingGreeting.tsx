@@ -1,33 +1,24 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
 import { useUserName } from "@/hooks/useUserName"
 import { getGreeting } from "@/lib/greeting"
 
+const emptySubscribe = () => () => {}
+
 export default function OnboardingGreeting() {
   const { name, setName, clearName, isLoaded } = useUserName()
-  const [showModal, setShowModal] = useState(false)
   const [inputValue, setInputValue] = useState("")
   const [isEditing, setIsEditing] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
 
-  // Portals need to run client-side only, after mount
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (isLoaded && !name) {
-      setShowModal(true)
-    }
-  }, [isLoaded, name])
+  const showModal = isEditing || (isLoaded && !name)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!inputValue.trim()) return
     setName(inputValue)
-    setShowModal(false)
     setIsEditing(false)
     setInputValue("")
   }
@@ -35,7 +26,6 @@ export default function OnboardingGreeting() {
   const handleEditClick = () => {
     setInputValue(name ?? "")
     setIsEditing(true)
-    setShowModal(true)
   }
 
   if (!isLoaded) return null
@@ -70,7 +60,6 @@ export default function OnboardingGreeting() {
                 type="button"
                 className="onboarding-cancel"
                 onClick={() => {
-                  setShowModal(false)
                   setIsEditing(false)
                 }}
               >
@@ -85,7 +74,6 @@ export default function OnboardingGreeting() {
             className="onboarding-reset"
             onClick={() => {
               clearName()
-              setShowModal(false)
               setIsEditing(false)
             }}
           >

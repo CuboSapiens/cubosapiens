@@ -1,57 +1,55 @@
-// apps/web/src/components/blog/BlogCard.tsx
 import Link from "next/link"
-import type { BlogPost } from "@/lib/blogLoader"
-import { formatDate, TAG_LABELS } from "@/lib/utils"
+import type { BlogPostMeta } from "@/types"
+import { formatDate, getInitials, TAG_LABELS } from "@/lib/utils"
 
 interface Props {
-  blog: BlogPost
+  blog:     BlogPostMeta
+  variant?: "default" | "featured"
 }
 
-export default function BlogCard({ blog }: Props) {
-  // Use the frontmatter description as excerpt; fall back to stripping
-  // markdown from the content body.
-  const excerpt = blog.description
-    || blog.content
-         .replace(/```[\s\S]*?```/g, "")
-         .replace(/`[^`]*`/g, "")
-         .replace(/!\[.*?\]\(.*?\)/g, "")
-         .replace(/\[([^\]]+)\]\(.*?\)/g, "$1")
-         .replace(/#{1,6}\s+/g, "")
-         .replace(/[*_~>|]/g, "")
-         .replace(/\n+/g, " ")
-         .trim()
-         .slice(0, 140) + "…"
-
+export default function BlogCard({ blog, variant = "default" }: Props) {
   return (
-    <Link href={`/blog/${blog.slug}`} className="blog-card">
-
-      {/* Tags */}
-      <div className="blog-card-tags">
-        {blog.tags.map(tag => (
-          <span key={tag} className={`blog-tag blog-tag-${tag}`}>
-            {TAG_LABELS[tag]}
-          </span>
-        ))}
+    <Link
+      href={`/blog/${blog.slug}`}
+      className={`blog-card cg-goldbar-surface ${variant === "featured" ? "blog-card-featured" : ""}`}
+    >
+      <div className="blog-card-top">
+        <div className="blog-card-tags">
+          {blog.featured && (
+            <span className="blog-tag blog-tag-featured">
+              <i className="fa-solid fa-star" aria-hidden="true" /> Featured
+            </span>
+          )}
+          {blog.tags.slice(0, 3).map(tag => (
+            <span key={tag} className={`blog-tag blog-tag-${tag}`}>
+              {TAG_LABELS[tag]}
+            </span>
+          ))}
+        </div>
+        <span className="blog-card-read-pill">
+          <i className="fa-regular fa-clock" aria-hidden="true" /> {blog.readingTimeMin} min
+        </span>
       </div>
 
-      {/* Title */}
       <h2 className="blog-card-title">{blog.title}</h2>
 
-      {/* Excerpt */}
-      <p className="blog-card-excerpt">{excerpt}</p>
+      <p className="blog-card-excerpt">{blog.description}</p>
 
-      {/* Footer */}
       <div className="blog-card-footer">
         <div className="blog-card-author">
-          <span className="blog-author-name">{blog.author}</span>
+          <span className="blog-author-avatar" aria-hidden="true">
+            {getInitials(blog.author)}
+          </span>
+          <div className="blog-author-stack">
+            <span className="blog-author-name">{blog.author}</span>
+            <span className="blog-card-date">{formatDate(blog.date)}</span>
+          </div>
         </div>
-        <div className="blog-card-meta">
-          <span>{formatDate(blog.date)}</span>
-          <span className="blog-meta-dot">·</span>
-          <span>{blog.readingTimeMin} min read</span>
-        </div>
-      </div>
 
+        <span className="blog-card-cta">
+          Read <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+        </span>
+      </div>
     </Link>
   )
 }

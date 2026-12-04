@@ -1,4 +1,5 @@
 import { fetchTools, fetchGames } from "@/lib/api"
+import { getAllBlogs } from "@/lib/blogLoader"
 import SearchResults from "@/components/ui/SearchResults"
 
 interface Props {
@@ -10,10 +11,14 @@ interface Props {
 export default async function SearchPage({ searchParams }: Props) {
   const { q = "" } = await searchParams
 
-  const [tools, games] = await Promise.all([
+  const [rawTools, rawGames] = await Promise.all([
     fetchTools(),
     fetchGames(),
   ])
+
+  const liveTools = rawTools.filter(t => t.isLive)
+  const liveGames = rawGames.filter(g => g.isLive)
+  const blogs     = getAllBlogs()
 
   return (
     <div className="page-container">
@@ -25,15 +30,11 @@ export default async function SearchPage({ searchParams }: Props) {
       </div>
 
       <SearchResults
-        tools={tools}
-        games={games}
+        tools={liveTools}
+        games={liveGames}
+        blogs={blogs}
         initialQuery={q}
       />
     </div>
   )
 }
-
-
-
-
-

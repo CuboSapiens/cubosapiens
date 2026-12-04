@@ -56,9 +56,7 @@ const app = new Hono<{ Bindings: Env }>()
 app.use("*", cors({
   origin: [
     "https://cubosapiens.world",
-    "https://gps-cam.cubosapiens.world",
-    "http://localhost:3000",    // for local development
-    "http://localhost:3001",
+    "http://localhost:3000",
   ],
   allowMethods: ["GET", "POST", "OPTIONS"],
 }))
