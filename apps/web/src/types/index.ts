@@ -7,6 +7,10 @@ export type ToolCategory =
   | "game"
   | "ai"
 
+export interface FAQ {
+  q: string;
+  a: string;
+}
 export interface Tool {
   id:          number
   name:        string
@@ -20,6 +24,14 @@ export interface Tool {
   usageCount:  number
   order:       number
   createdAt:   string
+  updatedAt: string
+  releaseDate: string
+  longDescription: string
+  ratingCount:number
+  faq: FAQ[]
+  devices:string
+  controls:string
+  contributorId:number
 }
 export interface Games{
   id:          number
@@ -34,14 +46,55 @@ export interface Games{
   playCount:  number
   order:       number
   createdAt:   string
+  updatedAt: string
+  releaseDate: string
+  longDescription: string
+  ratingCount:number
+  faq: FAQ[]
+  devices:string
+  controls:string
+  contributorId:number
 }
 
 export type BlogTag =
+  | "platform"
+  | "tools"
+  | "games"
+  | "ai"
+  | "guides"
   | "technical"
   | "oss"
-  | "guides"
   | "general"
-  | "others"
+
+export interface BlogHeading {
+  id:    string
+  text:  string
+  level: 2 | 3
+}
+
+export interface BlogPostMeta {
+  slug:           string
+  title:          string
+  description:    string
+  author:         string
+  authorGithub:   string | null
+  date:           string
+  updatedDate:    string | null
+  category:       BlogTag
+  tags:           BlogTag[]
+  keywords:       string[]
+  featured:       boolean
+  coverImage:     string | null
+  relatedTools:   string[]
+  relatedGames:   string[]
+  readingTimeMin: number
+  wordCount:      number
+  headings:       BlogHeading[]
+}
+
+export interface BlogPost extends BlogPostMeta {
+  html: string
+}
 
 export interface ApiResponse<T> {
   success: boolean

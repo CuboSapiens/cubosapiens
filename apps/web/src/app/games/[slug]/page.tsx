@@ -4,7 +4,7 @@ import GamePageClient from "@/components/ui/GamePageClient"
 import type { Metadata } from "next"
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 // ── Metadata ──
@@ -37,9 +37,9 @@ export default async function GamePage({ params }: Props) {
     fetchGames()
   ])
 
-  if (!game) notFound()
+  if (!game || !game.isLive) notFound()
 
-  const safeGames = allGames || []
+  const safeGames = (allGames || []).filter(g => g.isLive)
 
   // 🎯 Recommendation engine
   const recommended = safeGames

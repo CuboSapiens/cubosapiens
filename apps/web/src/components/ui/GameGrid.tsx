@@ -1,9 +1,9 @@
 "use client"
 import GameCard, { GameSeeMoreCard } from "@/components/ui/GameCard"
-import type { Game }                 from "@/lib/api"
+import type { Games }                from "@/types"
 
 interface GameGridProps {
-  games:        Game[]
+  games:        Games[]
   seeMoreHref:  string
   seeMoreLabel: string
   maxItems?:    number
@@ -16,7 +16,7 @@ export default function GameGrid({
   maxItems = 11,
 }: GameGridProps)
 {
-  const visible = games.slice(0, maxItems)
+  const visible = games.filter(g => g.isLive).slice(0, maxItems)
 
   return (
     <div className="tool-grid">
