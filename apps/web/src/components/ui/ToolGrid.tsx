@@ -18,7 +18,7 @@ export default function ToolGrid({
   faded    = false,
 }: ToolGridProps)
 {
-  const visible = tools.slice(0, maxItems)
+  const visible = tools.filter(t => t.isLive).slice(0, maxItems)
 
   return (
     <div className={faded ? "tool-grid-faded" : "tool-grid"}>

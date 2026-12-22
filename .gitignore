@@ -8,5 +8,3 @@ dist
 *.log
 .dev.vars
 .open-next
-sw.js
-workbox-*

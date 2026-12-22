@@ -1,43 +1,47 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
+import { useEffect, useState } from "react"
+import { ArrowUp } from "lucide-react"
 
 export default function BackToTop() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 300);
-    };
+    const syncScroll = () => {
+      setIsVisible(window.scrollY > 280)
+    }
 
-    window.addEventListener("scroll", toggleVisibility);
+    const initTimer = window.setTimeout(syncScroll, 0)
+    window.addEventListener("scroll", syncScroll, { passive: true })
 
     return () => {
-      window.removeEventListener("scroll", toggleVisibility);
-    };
-  }, []);
+      window.clearTimeout(initTimer)
+      window.removeEventListener("scroll", syncScroll)
+    }
+  }, [])
 
-  const scrollToTop = () => {
+  function scrollToTop() {
     window.scrollTo({
-      top: 0,
+      top:      0,
       behavior: "smooth",
-    });
-  };
-
-  if (!isVisible) return null;
+    })
+  }
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
       aria-label="Back to Top"
       title="Back to Top"
-      className="fixed bottom-8 right-8 z-50 h-12 w-12 rounded-full bg-[#84ff00] text-black shadow-[0_0_15px_#00ff26] transition-all duration-300 hover:scale-110 hover:shadow-[0_0_25px_#00ff26]"
+      aria-hidden={!isVisible}
+      tabIndex={isVisible ? 0 : -1}
+      className={`fixed bottom-7 right-7 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C1FF72]/28 bg-[#0f130f]/85 text-[#C1FF72] backdrop-blur-xl shadow-[0_8px_20px_rgba(0,0,0,0.45)] cursor-pointer transition-all duration-300 ease-out hover:border-[#C1FF72]/60 hover:bg-[#C1FF72]/15 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C1FF72]/60 ${
+        isVisible
+          ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+          : "opacity-0 translate-y-3 scale-95 pointer-events-none"
+      }`}
     >
-      <FontAwesomeIcon icon={faArrowUp} />
+      <ArrowUp className="h-4 w-4" />
     </button>
-  );
+  )
 }
-
-

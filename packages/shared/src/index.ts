@@ -24,17 +24,6 @@ export interface Tool {
   createdAt:   Date
 }
 
-export interface Blog {
-  id:          number
-  title:       string
-  slug:        string
-  content:     string
-  excerpt:     string
-  coverImage?: string
-  published:   boolean
-  createdAt:   Date
-}
-
 export interface ApiResponse<T> {
   data:    T | null
   error:   string | null

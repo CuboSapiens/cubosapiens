@@ -15,10 +15,10 @@ export default async function ToolPage({ params }: Props)
     fetchTools()
   ])
 
-  if(!tool) notFound()
+  if(!tool || !tool.isLive) notFound()
 
   const recommended = allTools
-    .filter(t => t.slug !== slug)
+    .filter(t => t.slug !== slug && t.isLive)
     .sort((a, b) => {
       if(a.category === tool.category && b.category !== tool.category) return -1
       if(b.category === tool.category && a.category !== tool.category) return 1

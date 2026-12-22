@@ -3,25 +3,25 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 
 const timeFormatter = new Intl.DateTimeFormat(undefined, {
-  hour: "2-digit",
+  hour:   "2-digit",
   minute: "2-digit",
 })
 
 const fullTimeFormatter = new Intl.DateTimeFormat(undefined, {
-  hour: "2-digit",
+  hour:   "2-digit",
   minute: "2-digit",
   second: "2-digit",
 })
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
   month: "long",
-  day: "numeric",
-  year: "numeric",
+  day:   "numeric",
+  year:  "numeric",
 })
 
 const shortDateFormatter = new Intl.DateTimeFormat(undefined, {
   month: "short",
-  day: "numeric",
+  day:   "numeric",
 })
 
 const weekdayFormatter = new Intl.DateTimeFormat(undefined, {
@@ -29,18 +29,20 @@ const weekdayFormatter = new Intl.DateTimeFormat(undefined, {
 })
 
 export default function LocalTimeWidget() {
-  const [now, setNow] = useState<Date | null>(null)
+  const [now, setNow]       = useState<Date | null>(null)
   const [isOpen, setIsOpen] = useState(false)
-  const widgetRef = useRef<HTMLDivElement>(null)
+  const widgetRef           = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    setNow(new Date())
-
+    const initTimer = window.setTimeout(() => setNow(new Date()), 0)
     const timer = window.setInterval(() => {
       setNow(new Date())
     }, 1000)
 
-    return () => window.clearInterval(timer)
+    return () => {
+      window.clearTimeout(initTimer)
+      window.clearInterval(timer)
+    }
   }, [])
 
   useEffect(() => {
@@ -70,10 +72,10 @@ export default function LocalTimeWidget() {
   }, [])
 
   const compactTime = now ? timeFormatter.format(now) : "--:--"
-  const fullTime = now ? fullTimeFormatter.format(now) : "--:--:--"
-  const date = now ? dateFormatter.format(now) : "Loading date"
-  const shortDate = now ? shortDateFormatter.format(now) : ""
-  const weekday = now ? weekdayFormatter.format(now) : "Loading"
+  const fullTime    = now ? fullTimeFormatter.format(now) : "--:--:--"
+  const date        = now ? dateFormatter.format(now) : "Loading date"
+  const shortDate   = now ? shortDateFormatter.format(now) : ""
+  const weekday     = now ? weekdayFormatter.format(now) : "Loading"
 
   return (
     <div className="local-time-widget" ref={widgetRef}>
@@ -85,12 +87,22 @@ export default function LocalTimeWidget() {
         aria-label={isOpen ? "Hide local time details" : "Show local time details"}
         onClick={() => setIsOpen(open => !open)}
       >
-        <i className="fa-regular fa-clock" aria-hidden="true" />
-        <span className="local-time-summary">
-          <span>{compactTime}</span>
-          <span aria-hidden="true">•</span>
-          <span className="local-time-date">{shortDate}</span>
+        <span className="inline-flex items-center gap-2">
+          <i className="fa-regular fa-clock" aria-hidden="true" />
+          <span className="local-time-summary">
+            <span>{compactTime}</span>
+            {shortDate && (
+              <>
+                <span aria-hidden="true">•</span>
+                <span className="local-time-date">{shortDate}</span>
+              </>
+            )}
+          </span>
         </span>
+        <i
+          className={`fa-solid fa-chevron-down text-[10px] text-white/45 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
       </button>
 
       {isOpen && (

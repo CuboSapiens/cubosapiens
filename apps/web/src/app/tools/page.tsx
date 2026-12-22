@@ -1,12 +1,15 @@
 import { fetchTools }  from "@/lib/api"
+import ToolsFilter     from "@/components/ui/ToolsFilter"
 import type { Metadata } from "next"
 
+export const revalidate = 60
+
 export const metadata: Metadata = {
-  title:       "Tools - Cubosapiens",
-  description: "Free browser-based tools for everyone.Geo Tag Photo, QR generator, image compressor, PDF tools and more.",
-  keywords:    ["free online tools", "browser tools", "GPS photo stamp", "QR code generator", "image compressor", "PDF merger", "word counter", "free games", "AI tools", "cubosapiens", "cubo", "cubos"],
-  authors:     [{ name: "Tools - Cubosapiens", url: "https://cubosapiens.world/tools" }],
-  creator:     "CUBOSAPIENS",
+  title:        "Tools — CUBOSAPIENS",
+  description:  "Free browser-based tools for everyone. Geo Tag Photo, QR generator, image editor, PDF tools and more.",
+  keywords:     ["free online tools", "browser tools", "GPS photo stamp", "QR code generator", "image compressor", "PDF merger", "word counter", "cubosapiens"],
+  authors:      [{ name: "Tools — CUBOSAPIENS", url: "https://cubosapiens.world/tools" }],
+  creator:      "CUBOSAPIENS",
   metadataBase: new URL("https://cubosapiens.world/tools"),
   alternates: {
     canonical: "https://cubosapiens.world/tools",
@@ -16,67 +19,61 @@ export const metadata: Metadata = {
     locale:      "en_US",
     url:         "https://cubosapiens.world/tools",
     siteName:    "CUBOSAPIENS",
-    title:       "CUBOSAPIENS — Free Tools, Games & AI in One Place",
-    description: "Free browser tools, games and AI for everyone. No accounts. No cost. Just open and use.",
+    title:       "CUBOSAPIENS — Free Browser Tools",
+    description: "Free browser tools for everyone. No accounts. No cost. Just open and use.",
     images: [{
       url:    "https://cubosapiens.world/og-image.png",
       width:  1200,
       height: 630,
-      alt:    "CUBOSAPIENS — Free Tools, Games & AI",
+      alt:    "CUBOSAPIENS — Free Tools",
     }],
   },
   twitter: {
     card:        "summary_large_image",
-    title:       "CUBOSAPIENS — Free Tools, Games & AI in One Place",
-    description: "Free browser tools, games and AI for everyone. No accounts. No cost.",
+    title:       "CUBOSAPIENS — Free Browser Tools",
+    description: "Free browser tools for everyone. No accounts. No cost.",
     images:      ["https://cubosapiens.world/og-image.png"],
   },
   robots: {
-    index:               true,
-    follow:              true,
+    index:  true,
+    follow: true,
     googleBot: {
-      index:             true,
-      follow:            true,
-      "max-image-preview":   "large",
-      "max-snippet":         -1,
-      "max-video-preview":   -1,
+      index:               true,
+      follow:              true,
+      "max-image-preview": "large",
+      "max-snippet":       -1,
+      "max-video-preview": -1,
     },
   },
 }
 
-export default async function ToolsPage()
-{
-  const tools = await fetchTools()
+export default async function ToolsPage() {
+  const rawTools  = await fetchTools()
+  const liveTools = rawTools.filter(t => t.isLive && t.category.toLowerCase() !== "ai")
+
+  const dynamicCats = Array.from(
+    new Set(liveTools.map(t => t.category.toLowerCase()))
+  ).sort()
 
   const categories = [
-    { key: "all",       label: "All"       },
-    { key: "image",     label: "Image"     },
-    { key: "pdf",       label: "PDF"       },
-    { key: "generator", label: "Generator" },
-    { key: "text",      label: "Text"      },
-    { key: "converter", label: "Converter" },
+    { key: "all", label: "All" },
+    ...dynamicCats.map(key => ({
+      key,
+      label: key === "pdf" ? "PDF" : key.charAt(0).toUpperCase() + key.slice(1),
+    })),
   ]
 
   return (
     <div className="page-container">
-
-      {/* Header */}
       <div className="page-hero">
-        <span className="section-tag">Browse everything</span>
-        <h1 className="page-hero-title">All Tools</h1>
+        <span className="section-tag">Browser Utilities</span>
+        <h1 className="page-hero-title">All Live Tools</h1>
         <p className="page-hero-sub">
-          {tools.length} tools · {tools.filter(t => t.isLive).length} live · more coming every week
+          {liveTools.length} live browser utilities — client-side, instant, and completely free.
         </p>
       </div>
 
-      {/* Filter tabs — client component */}
-      <ToolsFilter tools={tools} categories={categories} />
-
+      <ToolsFilter tools={liveTools} categories={categories} />
     </div>
   )
 }
-
-// ── Client filter component ───────────────────────────────────
-// Needs "use client" for interactivity — defined below
-
-import ToolsFilter from "@/components/ui/ToolsFilter"

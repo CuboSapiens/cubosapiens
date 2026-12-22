@@ -57,11 +57,44 @@ export interface Games{
 }
 
 export type BlogTag =
+  | "platform"
+  | "tools"
+  | "games"
+  | "ai"
+  | "guides"
   | "technical"
   | "oss"
-  | "guides"
   | "general"
-  | "others"
+
+export interface BlogHeading {
+  id:    string
+  text:  string
+  level: 2 | 3
+}
+
+export interface BlogPostMeta {
+  slug:           string
+  title:          string
+  description:    string
+  author:         string
+  authorGithub:   string | null
+  date:           string
+  updatedDate:    string | null
+  category:       BlogTag
+  tags:           BlogTag[]
+  keywords:       string[]
+  featured:       boolean
+  coverImage:     string | null
+  relatedTools:   string[]
+  relatedGames:   string[]
+  readingTimeMin: number
+  wordCount:      number
+  headings:       BlogHeading[]
+}
+
+export interface BlogPost extends BlogPostMeta {
+  html: string
+}
 
 export interface ApiResponse<T> {
   success: boolean

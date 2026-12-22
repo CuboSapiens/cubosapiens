@@ -8,12 +8,16 @@ interface AdUnitProps {
   style?: React.CSSProperties
 }
 
+interface AdSenseWindow extends Window {
+  adsbygoogle?: unknown[]
+}
+
 export default function AdUnit({ slot, format = "autorelaxed", style }: AdUnitProps)
 {
   useEffect(() => {
     try
     {
-      const adsbygoogle = (window as any).adsbygoogle || []
+      const adsbygoogle = (window as AdSenseWindow).adsbygoogle || []
       adsbygoogle.push({})
     }
     catch(e)
