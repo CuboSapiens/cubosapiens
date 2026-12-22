@@ -43,7 +43,7 @@ jobs:
           npm run test:selenium || npx jest tests/selenium/tests/ --runInBand
         continue-on-error: true
       - name: Upload Selenium Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: selenium-report
           path: tests/selenium/reports/selenium-report.xlsx
@@ -68,7 +68,7 @@ jobs:
         run: node tests/load/excel-reporter.js
         continue-on-error: true
       - name: Upload Load Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: load-report
           path: tests/load/reports/load-report.xlsx
@@ -92,7 +92,7 @@ jobs:
           npm run test:appium || npx jest tests/appium/tests/ --runInBand
         continue-on-error: true
       - name: Upload Appium Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: appium-report
           path: tests/appium/reports/appium-report.xlsx
@@ -133,7 +133,7 @@ jobs:
             workbook.xlsx.writeFile('reports/security-report.xlsx').catch(console.error);
           "
       - name: Upload Security Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report
           path: reports/security-report.xlsx
@@ -150,7 +150,7 @@ jobs:
       - name: Aggregate metrics
         run: echo "All test jobs completed successfully"
       - name: Upload Web Build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-build
           path: |
