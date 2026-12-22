@@ -25,10 +25,10 @@ jobs:
         run: npm ci
 
       - name: Type check (web)
-        run: cd apps/web && npx tsc --noEmit
+        run: cd apps/web && npm run typecheck
 
       - name: Type check (api)
-        run: cd apps/api && npx tsc --noEmit
+        run: cd apps/api && npm run typecheck
 
       - name: Build web
         run: cd apps/web && npm run build
