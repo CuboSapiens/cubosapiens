@@ -1,20 +1,16 @@
 import type { Metadata }                    from "next"
-import { Sora, Space_Grotesk, Inter,Geist  } from "next/font/google"
+import { Sora, Space_Grotesk, Inter, Geist } from "next/font/google"
 import "./globals.css"
-import BackToTop from "@/components/BackToTop";
-import Header from "@/components/layout/Header"
-import Footer from "@/components/layout/Footer"
-import TrackVisit from "@/components/TrackVisit"
-import { cn } from "@/lib/utils"
-import PWAInstallPrompt from "@/components/PWAInstallPrompt"
+import BackToTop   from "@/components/BackToTop"
+import AppSidebar  from "@/components/layout/AppSidebar"
+import Footer      from "@/components/layout/Footer"
+import TrackVisit  from "@/components/TrackVisit"
 import CookieBanner from "@/components/CookieBanner"
+import { cn }       from "@/lib/utils"
 import { fetchTools, fetchGames } from "@/lib/api"
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+import { getAllBlogs } from "@/lib/blogLoader"
 
-
-// ── Fonts loaded via next/font/google ─────────────────────────
-// Next.js downloads these at build time  
-// No external requests at runtime — fast + no layout shift
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
 const sora = Sora({
   subsets:  ["latin"],
@@ -25,7 +21,7 @@ const sora = Sora({
 
 const space = Space_Grotesk({
   subsets:  ["latin"],
-  weight:   ["300","400", "600", "700", ],
+  weight:   ["300", "400", "600", "700"],
   variable: "--font-heading",
   display:  "swap",
 })
@@ -35,13 +31,14 @@ const inter = Inter({
   variable: "--font-body",
   display:  "swap",
 })
+
 export const metadata: Metadata = {
   title: {
     default:  "CUBOSAPIENS",
     template: "%s | CUBOSAPIENS",
   },
   description: "Free browser tools, games and AI for everyone. No signup. No cost.",
-  keywords:    ["free tools", "GPS photo stamp", "QR generator", "browser tools", "free online tools","online games", "password generator"],
+  keywords:    ["free tools", "GPS photo stamp", "QR generator", "browser tools", "free online tools", "online games", "password generator"],
   authors:     [{ name: "CUBOSAPIENS" }],
   creator:     "CUBOSAPIENS",
   metadataBase: new URL("https://cubosapiens.world"),
@@ -65,44 +62,51 @@ export const metadata: Metadata = {
     description: "Free browser tools, games and AI for everyone.",
     images:      ["/og-image.png"],
   },
-  manifest: "/manifest.json",
   icons: {
-    icon:  "/favicon.ico",
-    apple: "/icons/icon-192.png",
+    icon: "/favicon.ico",
   },
 }
-export const viewport = {
-  themeColor: "#000000",
-}
+
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
-})
-{
-const aiTools = await fetchTools({ category: "ai" })
-const hasLiveAi = aiTools.length > 0
+}) {
+  const [rawTools, rawGames] = await Promise.all([
+    fetchTools(),
+    fetchGames(),
+  ])
 
-const tools = await fetchTools()
-const games = await fetchGames()
+  const liveTools = rawTools.filter(t => t.isLive)
+  const liveGames = rawGames.filter(g => g.isLive)
+  const hasLiveAi = liveTools.some(t => t.category.toLowerCase() === "ai")
+  const blogCount = getAllBlogs().length
 
   return (
     <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
-     <head>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2633780400369885"
-    crossOrigin="anonymous"></script>
-</head>
+      <head>
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2633780400369885"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className={`${sora.variable} ${space.variable} ${inter.variable}`}>
         <TrackVisit />
-        <Header
-    hasLiveAi={hasLiveAi}
-    tools={tools}
-    games={games}
-/>
-        <main>{children}</main>
-        <Footer />
-        <PWAInstallPrompt />
+        <div className="app-shell">
+          <AppSidebar
+            hasLiveAi={hasLiveAi}
+            tools={liveTools}
+            games={liveGames}
+            blogCount={blogCount}
+          />
+          <div className="app-content">
+            <main className="app-main">{children}</main>
+            <Footer />
+          </div>
+        </div>
         <CookieBanner />
         <BackToTop />
       </body>

@@ -1,44 +1,28 @@
-// This file is automatically used by Next.js App Router as the
-// Suspense boundary for /ai — it renders while page.tsx awaits
-// the fetchTools() call, then is replaced by the real content.
+import { Skeleton } from "@/components/ui/skeleton"
 
-export default function AILoading()
-{
-  // 6 skeleton cards that mimic the tool-card layout
-  const skeletons = Array.from({ length: 6 })
+export default function AILoading() {
+  const skeletons = Array.from({ length: 4 })
 
   return (
     <div className="page-container">
-
-      {/* Hero skeleton */}
       <div className="page-hero">
-        <div className="skeleton skeleton-tag"  />
-        <div className="skeleton skeleton-title" />
-        <div className="skeleton skeleton-sub"   />
+        <Skeleton className="h-5 w-28 mb-3" />
+        <Skeleton className="h-11 w-64 mb-3" />
+        <Skeleton className="h-5 w-96 max-w-full" />
       </div>
 
-      {/* Search + filter skeleton */}
-      <div className="tools-search-wrap">
-        <div className="skeleton skeleton-search" />
-      </div>
-      <div className="filter-tabs">
-        {["All", "Live", "Coming soon"].map(l => (
-          <div key={l} className="skeleton skeleton-tab" />
-        ))}
-      </div>
+      <div className="flex flex-col gap-6">
+        <div className="cg-explorer-bar mb-0">
+          <Skeleton className="h-10 w-80 max-w-full" />
+          <Skeleton className="h-10 w-40" />
+        </div>
 
-      {/* Card skeletons */}
-      <div className="tool-grid">
-        {skeletons.map((_, i) => (
-          <div key={i} className="tool-card skeleton-card">
-            <div className="skeleton skeleton-badge" />
-            <div className="skeleton skeleton-icon"  />
-            <div className="skeleton skeleton-name"  />
-            <div className="skeleton skeleton-desc"  />
-          </div>
-        ))}
+        <div className="cg-catalog-grid">
+          {skeletons.map((_, i) => (
+            <Skeleton key={i} className="h-60 w-full rounded-2xl" />
+          ))}
+        </div>
       </div>
-
     </div>
   )
 }

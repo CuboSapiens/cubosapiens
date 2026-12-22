@@ -1,0 +1,18 @@
+# CODEOWNERS
+# These owners will be automatically requested for review on PRs.
+
+# Global owner
+* @rk192324217
+
+# Frontend
+/apps/web/ @rk192324217
+
+# API
+/apps/api/ @rk192324217
+
+# Shared packages
+/packages/ @rk192324217
+
+# Documentation
+*.md @rk192324217
+.github/ @rk192324217
