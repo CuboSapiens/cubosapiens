@@ -3,8 +3,7 @@
   "private": true,
   "packageManager": "npm@11.6.2",
   "workspaces": [
-    "apps/web",
-    "apps/api",
+    "apps/*",
     "packages/*"
   ],
   "scripts": {
@@ -32,19 +31,13 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^20.19.43",
+    "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/selenium-webdriver": "^4.35.6",
-    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
-    "ts-jest": "^29.4.12",
-    "ts-node": "^10.9.2",
     "turbo": "latest",
-    "typescript": "^5.9.3",
-    "webdriverio": "^9.30.1"
+    "typescript": "^5"
   }
 }
