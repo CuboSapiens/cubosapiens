@@ -10,7 +10,7 @@
   "dependencies": {
     "@hono/zod-validator": "^0.8.0",
     "@supabase/supabase-js": "^2.99.3",
-    "hono": "^4.0.0",
+    "hono": "^5.0.3",
     "zod": "^4.4.3"
   },
   "devDependencies": {
